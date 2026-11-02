@@ -40,6 +40,10 @@ vignettes/*.pdf
 .Renviron
 .env
 
+# renv stuff
+.Rprofile
+renv/
+
 # pkgdown site
 docs/
 
@@ -48,3 +52,6 @@ po/*~
 
 # RStudio Connect folder
 rsconnect/
+
+# Any Claude stuff
+.claude/
