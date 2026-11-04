@@ -15,7 +15,21 @@ load(here("data", "guess_india.rda"))
 
 set.seed(513062)
 
-# Replicate the primary point estimates of Table 1 and Table 2 (Online sample) --------
+# This script replicates the primary ITT point estimates from Guess et al.
+# but does so in an anytime-valid manner. We also include a null-hypothesis
+# test by randomly permuting the assigned treatment and ensure our estimates
+# cover the true null effect of 0.
+#
+# We estimate the effect of {Media literacy intervention} on
+# {respondents' trust in False news} in Table 1 (USA) and
+# Table 2 (India, Online sample). To be crystal, cathedral clear, we replicate
+# estimates from (Table 1, Column 1, Row 1) and (Table 2, Column 1, Row 1).
+
+
+# -----------------------------------------------------------------------------
+# This section literally just replicates the paper's reported
+# estimates from Tables 1 & 2
+# -----------------------------------------------------------------------------
 
 estimate_itt <- function(data) {
   respondent_data <- data |>
@@ -66,18 +80,25 @@ tidy_itt <- function(models, sample) {
 us_models <- estimate_itt(guess_us)
 india_models <- suppressMessages({ estimate_itt(guess_india) })
 
+# Compare these results to Tables 1 and 2 (main ITT estimates)
 itt_results <- bind_rows(
   tidy_itt(us_models, "USA"),
   tidy_itt(india_models, "India")
 )
 
-# Anytime-valid re-analysis of main point estimates (US and India samples) ------------
+
+# -------------------------------------------------------------------------------
+# This section re-analyzes the main ITT estimates for the US (wave 1) and
+# India online (wave 1) samples. It does so in an anytime-valid manner,
+# generating estimates every 50 new survey respondents (ordered by responde time)
+# -------------------------------------------------------------------------------
 
 all_data <- bind_rows(
   mutate(filter(guess_us, news_type == "false"), country = "USA"),
   mutate(filter(guess_india, news_type == "false"), country = "India")
 )
 
+# Reanalyze anytime-valid
 av_df <- av_reanalyze(
   formula = perceived_accuracy ~ treatment + factor(headline_id),
   data = all_data,
@@ -86,7 +107,7 @@ av_df <- av_reanalyze(
   eval_n = 50
 )
 
-# Plot av sequence and first time stat. sig.
+# Calculate the sample size when the effect is detected stat. sig.
 av_df_plot <- av_df |>
   group_by(country) |>
   mutate(
@@ -178,7 +199,14 @@ ggsave(
   dpi = 500
 )
 
-# Randomly permute treatment; True null hypothesis test -----------------------
+
+# -------------------------------------------------------------------------------
+# This section performs a null test of the main ITT estimates for the US (wave 1)
+# and India online (wave 1) samples. It does so by randomly permuting treatment
+# assignment to ensure that the true ITT of 0 holds in both samples. We analyze
+# the data in the same manner as above and determine that our confidence sets
+# always cover the true ITT of 0.
+# -------------------------------------------------------------------------------
 
 shuffle <- function(x) x[sample(1:length(x), length(x), replace = FALSE)]
 
