@@ -1,0 +1,8 @@
+^renv$
+^renv\.lock$
+^avdata\.Rproj$
+^\.Rproj\.user$
+^LICENSE\.md$
+^data-raw$
+^analysis$
+^figures$

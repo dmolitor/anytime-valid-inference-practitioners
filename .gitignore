@@ -55,3 +55,7 @@ rsconnect/
 
 # Any Claude stuff
 .claude/
+
+# Random stuff
+.Rproj.user
+.DS_Store
