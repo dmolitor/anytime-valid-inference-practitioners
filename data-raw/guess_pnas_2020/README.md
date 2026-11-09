@@ -1,4 +1,4 @@
-# Clean raw data for Guess et al. (PNAS, 2025)
+# Clean raw data for Guess et al. (PNAS, 2020)
 
 This directory contains the code to clean the raw data for "A digital media literacy intervention increases discernment between mainstream and false news in the United States and India" (Guess, et al.; PNAS, 2020).
 

@@ -76,6 +76,9 @@ av_reanalyze <- function(formula, data, group = NULL, cluster = NULL, alpha = 0.
   return(results)
 }
 
+#' Select the last item from a list (or vector)
+last <- function(x) x[[length(x)]]
+
 #' Slice the top N rows or cluster groups from a df
 slice_n <- function(data, n, cluster = NULL) {
   if (is.null(cluster)) {
@@ -84,6 +87,3 @@ slice_n <- function(data, n, cluster = NULL) {
     data |> filter( match(.data[[cluster]], unique(.data[[cluster]])) <= n )
   }
 }
-
-#' Select the last item from a list (or vector)
-last <- function(x) x[[length(x)]]
