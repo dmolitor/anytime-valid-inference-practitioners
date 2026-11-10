@@ -1,5 +1,13 @@
 # Reanalyze data for a particular group in an anytime-valid fashion
-av_reanalysis_group <- function(formula, data, cluster = NULL, alpha = 0.05, eval_n = 5) {
+av_reanalysis_group <- function(
+  formula,
+  data,
+  treat_column = "treatment",
+  cluster = NULL,
+  vcov_estimator = NULL,
+  alpha = 0.05,
+  eval_n = 5
+) {
   if (is.null(cluster)) {
     clusters <- 1:nrow(data)
     eval_seq <- unique(c(seq(eval_n, nrow(data), by = eval_n), nrow(data)))
@@ -21,7 +29,7 @@ av_reanalysis_group <- function(formula, data, cluster = NULL, alpha = 0.05, eva
       model_i <- do.call(stats::lm, list(formula = formula, data = data_i))
       # Anytime-valid inference
       av_model <- if (is.null(cluster)) {
-        avlm::av(model_i, g = g_optimal)
+        avlm::av(model_i, g = g_optimal, vcov_estimator = vcov_estimator)
       } else {
         avlm::av(model_i, g = g_optimal, cluster = stats::as.formula(paste("~", cluster)))
       }
@@ -33,7 +41,7 @@ av_reanalysis_group <- function(formula, data, cluster = NULL, alpha = 0.05, eva
           "stat_sig" = conf.low > 0 | conf.high < 0,
           "index" = clusters[[index]]
         ) |>
-        dplyr::filter(term == "treatment")
+        dplyr::filter(term == treat_column)
       })
 
       return(av_estimate)
@@ -45,9 +53,26 @@ av_reanalysis_group <- function(formula, data, cluster = NULL, alpha = 0.05, eva
 
 # Reanalyze data (potentially for multiple groups) in an anytime-valid manner
 # Returns results as a class that makes for easy plotting.
-av_reanalyze <- function(formula, data, group = NULL, cluster = NULL, alpha = 0.05, eval_n = 5) {
+av_reanalyze <- function(
+  formula,
+  data,
+  treat_column = "treatment",
+  group = NULL,
+  cluster = NULL,
+  vcov_estimator = NULL,
+  alpha = 0.05,
+  eval_n = 5
+) {
   if (is.null(group)) {
-    results <- av_reanalysis_group(formula, data, cluster, alpha, eval_n)
+    results <- av_reanalysis_group(
+      formula = formula,
+      data = data,
+      treat_column = treat_column,
+      cluster = cluster,
+      vcov_estimator = vcov_estimator,
+      alpha = alpha,
+      eval_n = eval_n
+    )
   } else {
     groups <- unique(data[[group]])
     group_results <- lapply(
@@ -57,7 +82,9 @@ av_reanalyze <- function(formula, data, group = NULL, cluster = NULL, alpha = 0.
         group_results <- av_reanalysis_group(
           formula = formula,
           data = data_group,
+          treat_column = treat_column,
           cluster = cluster,
+          vcov_estimator = vcov_estimator,
           alpha = alpha,
           eval_n = eval_n
         )
@@ -94,21 +121,22 @@ plot.avresults <- function(x, ...) {
   cluster <- attr(x, "cluster")
   alpha <- attr(x, "alpha")
 
-  # Calculate the sample size when the effect is detected stat. sig.
+  # Calculate the first sample size when the effect is detected stat. sig.
   x <- if (!is.null(group)) dplyr::group_by(x, .data[[group]]) else x
   stat_sig_df <- x |>
     dplyr::mutate(
-      stat_sig_remaining = rev(
-        dplyr::cumall(rev(dplyr::coalesce(stat_sig, FALSE)))
-      ),
       first_stat_sig = ifelse(
-        any(stat_sig_remaining),
-        min(n[stat_sig_remaining]),
+        any(stat_sig),
+        min(n[stat_sig]),
         NA
+      ),
+      detection_hjust = ifelse(
+        first_stat_sig >= 0.6 * max(n),
+        1.1,
+        -0.1
       )
     ) |>
-    dplyr::ungroup() |>
-    dplyr::select(-stat_sig_remaining)
+    dplyr::ungroup()
   # Merge on true estimates (if provided)
   if (!is.null(y)) stat_sig_df <- stat_sig_df |> dplyr::left_join(y, by = by)
   
@@ -131,7 +159,7 @@ plot.avresults <- function(x, ...) {
     )
   }
 
-  guess_itt_plot <- (
+  p <- (
     ggplot2::ggplot(stat_sig_df, plot_mapping) +
     ggplot2::geom_line(linewidth = 0.5) +
     ggplot2::geom_ribbon(alpha = 0.3, color = NA) +
@@ -142,31 +170,32 @@ plot.avresults <- function(x, ...) {
     )
   )
   if (!is.null(y)) {
-    guess_itt_plot <- guess_itt_plot + ggplot2::geom_hline(
+    p <- p + ggplot2::geom_hline(
       ggplot2::aes(yintercept = truth),
       linetype = "dotted",
       inherit.aes = TRUE
     )
   }
-  guess_itt_plot <- guess_itt_plot +
+  p <- p +
     ggplot2::geom_text(
       ggplot2::aes(
         x = first_stat_sig,
-        y = 0.2,
-        label = paste0("Detected at N = ", first_stat_sig)
+        y = Inf,
+        label = paste0("Detected at N = ", first_stat_sig),
+        hjust = detection_hjust
       ),
-      hjust = -0.1,
+      vjust = 3,
       size = 3,
       na.rm = TRUE
     )
   if (!is.null(group)) {
-    guess_itt_plot <- guess_itt_plot + ggplot2::facet_wrap(
+    p <- p + ggplot2::facet_wrap(
       stats::as.formula(paste("~", group)),
       nrow = 2,
       scales = "free_x"
     )
   }
-  guess_itt_plot <- guess_itt_plot +
+  p <- p +
     ggplot2::labs(
       x = "Sample size (number of respondents)",
       y = "Estimated effect"
@@ -177,7 +206,7 @@ plot.avresults <- function(x, ...) {
       panel.grid.minor = ggplot2::element_blank()
     )
   
-  return(guess_itt_plot)
+  return(p)
 }
 
 # Slice the top N rows or cluster groups from a df
