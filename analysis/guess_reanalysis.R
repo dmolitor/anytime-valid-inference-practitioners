@@ -1,17 +1,15 @@
 suppressPackageStartupMessages({
   library(avlm)
   library(broom)
+  library(devtools)
   library(dplyr)
   library(fixest)
   library(ggplot2)
   library(here)
   library(purrr)
 
-  source(here::here("R", "utils.R"))
+  suppressMessages({ devtools::load_all() })
 })
-
-load(here("data", "guess_us.rda"))
-load(here("data", "guess_india.rda"))
 
 set.seed(513062)
 
@@ -107,89 +105,21 @@ av_df <- av_reanalyze(
   eval_n = 50
 )
 
-# Calculate the sample size when the effect is detected stat. sig.
-av_df_plot <- av_df |>
-  group_by(country) |>
-  mutate(
-    stat_sig_remaining = rev(
-      cumall(rev(coalesce(stat_sig, FALSE)))
-    ),
-    first_stat_sig = ifelse(
-      any(stat_sig_remaining),
-      min(n[stat_sig_remaining]),
-      NA
-    )
-  ) |>
-  ungroup() |>
-  select(-stat_sig_remaining) |>
-  left_join(
-    itt_results |>
-      filter(outcome == "false_accuracy") |>
-      select(sample, estimate) |>
-      rename(true_itt = estimate),
-    by = join_by(country == sample)
-  )
-
 # Plot it!
-guess_itt_plot <- (
-  ggplot(
-    av_df_plot,
-    aes(
-      x = n,
-      y = estimate,
-      ymin = conf.low,
-      ymax = conf.high,
-      color = country,
-      fill = country
-    )
-  ) +
-  geom_line(linewidth = 0.5) +
-  geom_ribbon(alpha = 0.3, color = NA) +
-  geom_vline(
-    aes(xintercept = first_stat_sig),
-    linetype = "dashed",
-    inherit.aes = TRUE
-  ) +
-  geom_hline(
-    aes(yintercept = true_itt),
-    linetype = "dotted",
-    inherit.aes = TRUE
-  ) +
-  geom_text(
-    aes(
-      x = first_stat_sig,
-      y = 0.2,
-      label = paste0("Detected at N = ", first_stat_sig)
-    ),
-    hjust = -0.1,
-    size = 3,
-    na.rm = TRUE
-  ) +
-  # geom_errorbar(
-  #   aes(x = final_n, y = estimate, ymin = conf_low, ymax = conf_high, color = sample),
-  #   data = itt_results |>
-  #     filter(outcome == "false_accuracy") |>
-  #     mutate(final_n = c(4907, 3177)),
-  #   inherit.aes = TRUE
-  # ) +
-  facet_wrap(~ country, nrow = 2, scales = "free_x") +
-  coord_cartesian(ylim = c(-0.5, 0.25)) +
-  labs(
-    x = "Sample size (number of respondents)",
-    y = "Estimated intent-to-treat effect"
-  ) +
-  scale_fill_manual(
-    values = c("USA" = "#698C7D", "India" = "#A44C3D")
-  ) +
-  scale_color_manual(
-    values = c("USA" = "#698C7D", "India" = "#A44C3D")
-  ) +
-  guides(fill = "none", color = "none") +
-  theme_minimal() +
-  theme(
-    panel.grid.minor = element_blank()
-  )
+guess_itt_plot <- plot(
+  x = av_df,
+  y = itt_results |>
+    # The true estimate column MUST be named `truth`
+    rename(country = sample, truth = estimate) |>
+    filter(outcome == "false_accuracy") |>
+    select(country, truth),
+  by = "country"
 )
+guess_itt_plot <- guess_itt_plot +
+  coord_cartesian(ylim = c(-0.5, 0.25)) +
+  scale_fill_manual(values = c("USA" = "#698C7D", "India" = "#A44C3D")) +
+  scale_color_manual(values = c("USA" = "#698C7D", "India" = "#A44C3D")) +
+  theme(panel.grid.minor = element_blank())
 
 ggsave(
   here::here("figures", "guess_reanalysis.png"),
@@ -233,66 +163,28 @@ av_df_permuted <- av_reanalyze(
   eval_n = 50
 )
 
-# Plot av sequence and first time stat. sig. (if ever)
-av_df_permuted_plot <- av_df_permuted |>
-  group_by(country) |>
-  mutate(
-    stat_sig_remaining = rev(
-      cumall(rev(coalesce(stat_sig, FALSE)))
-    ),
-    first_stat_sig = ifelse(
-      any(stat_sig_remaining),
-      min(n[stat_sig_remaining]),
-      NA
-    )
-  ) |>
-  ungroup() |>
-  select(-stat_sig_remaining) |>
-  mutate(true_itt = 0.0)
-
 # Plot it!
-guess_itt_permuted_plot <- (
-  ggplot(
-    av_df_permuted_plot,
-    aes(
-      x = n,
-      y = estimate,
-      ymin = conf.low,
-      ymax = conf.high,
-      color = country,
-      fill = country
-    )
-  ) +
-  geom_line(linewidth = 0.5) +
-  geom_ribbon(alpha = 0.3, color = NA) +
-  geom_hline(
-    aes(yintercept = true_itt),
-    linetype = "dotted",
-    inherit.aes = TRUE
-  ) +
-  facet_wrap(~ country, nrow = 2, scales = "free_x") +
+guess_itt_permuted_plot <- plot(
+  x = av_df_permuted,
+  y = tribble(
+    ~country , ~truth,
+    "USA", 0,
+    "India", 0
+  ),
+  by = "country"
+)
+guess_itt_permuted_plot <- guess_itt_permuted_plot +
   coord_cartesian(ylim = c(-0.25, 0.25)) +
-  labs(
-    x = "Sample size (number of respondents)",
-    y = "Estimated intent-to-treat effect (permuted treatment)"
-  ) +
-  scale_fill_manual(
-    values = c("USA" = "#698C7D", "India" = "#A44C3D")
-  ) +
-  scale_color_manual(
-    values = c("USA" = "#698C7D", "India" = "#A44C3D")
-  ) +
-  guides(fill = "none", color = "none") +
-  theme_minimal() +
-  theme(
-    panel.grid.minor = element_blank()
-  )
-)
+  scale_fill_manual(values = c("USA" = "#698C7D", "India" = "#A44C3D")) +
+  scale_color_manual(values = c("USA" = "#698C7D", "India" = "#A44C3D")) +
+  theme(panel.grid.minor = element_blank())
 
-ggsave(
-  here::here("figures", "guess_reanalysis_permuted.png"),
-  plot = guess_itt_permuted_plot,
-  width = 4,
-  height = 5,
-  dpi = 500
-)
+suppressWarnings({
+  ggsave(
+    here::here("figures", "guess_reanalysis_permuted.png"),
+    plot = guess_itt_permuted_plot,
+    width = 4,
+    height = 5,
+    dpi = 500
+  )
+})
