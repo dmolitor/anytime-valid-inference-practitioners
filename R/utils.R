@@ -209,6 +209,9 @@ plot.avresults <- function(x, ...) {
   return(p)
 }
 
+# Shuffle a vector
+shuffle <- function(x) x[sample(1:length(x), length(x), replace = FALSE)]
+
 # Slice the top N rows or cluster groups from a df
 slice_n <- function(data, n, cluster = NULL) {
   if (is.null(cluster)) {

@@ -138,12 +138,12 @@ ggsave(
 # always cover the true ITT of 0.
 # -------------------------------------------------------------------------------
 
-shuffle <- function(x) x[sample(1:length(x), length(x), replace = FALSE)]
-
 permuted_assignment <- all_data |>
-  distinct(respondent_id, .keep_all = TRUE) |>
+  distinct(country, respondent_id, .keep_all = TRUE) |>
   select(country, respondent_id, treatment) |>
-  mutate(treatment_permuted = shuffle(treatment), treatment = NULL)
+  group_by(country) |>
+  mutate(treatment_permuted = shuffle(treatment), treatment = NULL) |>
+  ungroup()
 
 all_data_permuted <- all_data |>
   left_join(
