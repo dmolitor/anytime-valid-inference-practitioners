@@ -1,9 +1,3 @@
-suppressPackageStartupMessages({
-  library(avlm)
-  library(broom)
-  library(dplyr)
-})
-
 # Reanalyze data for a particular group in an anytime-valid fashion
 av_reanalysis_group <- function(formula, data, cluster = NULL, alpha = 0.05, eval_n = 5) {
   if (is.null(cluster)) {
