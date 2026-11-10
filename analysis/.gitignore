@@ -1,4 +1,5 @@
 *
 !.gitignore
 !guess_reanalysis.R
+!campos_reanalysis.R
 !.renvignore
