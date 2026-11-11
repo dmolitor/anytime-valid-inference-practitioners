@@ -1,0 +1,5 @@
+*
+!.gitignore
+!guess_findings.csv
+!campos_findings.csv
+!voelkel_findings.csv
