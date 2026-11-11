@@ -322,3 +322,56 @@ suppressWarnings({
     dpi = 500
   )
 })
+
+
+# -------------------------------------------------------------------------------
+# Save one standardized row per reanalyzed finding
+# -------------------------------------------------------------------------------
+
+campos_fixed_findings <- treatment_effect_results |>
+  filter(
+    figure == "Figure 2",
+    treatment == "monetary_incentive",
+    outcome %in% c("vaccination_uptake", "vaccination_intention")
+  ) |>
+  transmute(
+    outcome = case_when(
+      outcome == "vaccination_uptake" ~ "Vaccination uptake",
+      TRUE ~ "Intention to vaccinate"
+    ),
+    fixed_estimate = estimate,
+    fixed_rejected = p_value < 0.05
+  )
+
+campos_findings <- av_df |>
+  group_by(outcome) |>
+  summarize(
+    av_final_estimate = 100 * estimate[which.max(n)],
+    av_rejected = any(stat_sig),
+    first_rejection_n = if (any(stat_sig)) min(n[stat_sig]) else NA_integer_,
+    full_n = max(n),
+    .groups = "drop"
+  ) |>
+  left_join(
+    campos_fixed_findings,
+    by = "outcome",
+    relationship = "one-to-one"
+  ) |>
+  transmute(
+    study = "Campos-Mercade et al. (2021)",
+    finding = paste0("Monetary incentive on ", tolower(outcome)),
+    fixed_estimate,
+    fixed_rejected,
+    av_final_estimate,
+    av_rejected,
+    first_rejection_n,
+    full_n
+  )
+
+dir.create(here::here("tables"), showWarnings = FALSE)
+utils::write.csv(
+  campos_findings,
+  here::here("tables", "campos_findings.csv"),
+  row.names = FALSE,
+  na = ""
+)

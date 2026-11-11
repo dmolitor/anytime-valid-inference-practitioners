@@ -188,3 +188,52 @@ suppressWarnings({
     dpi = 500
   )
 })
+
+
+# -------------------------------------------------------------------------------
+# Save one standardized row per reanalyzed finding
+# -------------------------------------------------------------------------------
+
+guess_fixed_findings <- itt_results |>
+  filter(outcome == "false_accuracy") |>
+  transmute(
+    country = sample,
+    fixed_estimate = estimate,
+    fixed_rejected = p_value < 0.05
+  )
+
+guess_findings <- av_df |>
+  group_by(country) |>
+  summarize(
+    av_final_estimate = estimate[which.max(n)],
+    av_rejected = any(stat_sig),
+    first_rejection_n = if (any(stat_sig)) min(n[stat_sig]) else NA_integer_,
+    full_n = max(n),
+    .groups = "drop"
+  ) |>
+  left_join(
+    guess_fixed_findings,
+    by = "country",
+    relationship = "one-to-one"
+  ) |>
+  transmute(
+    study = "Guess et al. (2020)",
+    finding = paste0(
+      country,
+      ": Media literacy intervention on false-news perceived accuracy"
+    ),
+    fixed_estimate,
+    fixed_rejected,
+    av_final_estimate,
+    av_rejected,
+    first_rejection_n,
+    full_n
+  )
+
+dir.create(here::here("tables"), showWarnings = FALSE)
+utils::write.csv(
+  guess_findings,
+  here::here("tables", "guess_findings.csv"),
+  row.names = FALSE,
+  na = ""
+)

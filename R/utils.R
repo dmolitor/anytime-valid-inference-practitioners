@@ -4,6 +4,7 @@ av_reanalysis_group <- function(
   data,
   treat_column = "treatment",
   cluster = NULL,
+  weights = NULL,
   vcov_estimator = NULL,
   alpha = 0.05,
   eval_n = 5
@@ -26,7 +27,9 @@ av_reanalysis_group <- function(
     eval_seq,
     function(index) {
       data_i <- data |> slice_n(n = index, cluster = cluster)
-      model_i <- do.call(stats::lm, list(formula = formula, data = data_i))
+      model_args <- list(formula = formula, data = data_i)
+      if (!is.null(weights)) model_args$weights <- data_i[[weights]]
+      model_i <- do.call(stats::lm, model_args)
       # Anytime-valid inference
       av_model <- if (is.null(cluster)) {
         avlm::av(model_i, g = g_optimal, vcov_estimator = vcov_estimator)
@@ -41,7 +44,7 @@ av_reanalysis_group <- function(
           "stat_sig" = conf.low > 0 | conf.high < 0,
           "index" = clusters[[index]]
         ) |>
-        dplyr::filter(term == treat_column)
+        dplyr::filter(term %in% treat_column)
       })
 
       return(av_estimate)
@@ -59,6 +62,7 @@ av_reanalyze <- function(
   treat_column = "treatment",
   group = NULL,
   cluster = NULL,
+  weights = NULL,
   vcov_estimator = NULL,
   alpha = 0.05,
   eval_n = 5
@@ -69,6 +73,7 @@ av_reanalyze <- function(
       data = data,
       treat_column = treat_column,
       cluster = cluster,
+      weights = weights,
       vcov_estimator = vcov_estimator,
       alpha = alpha,
       eval_n = eval_n
@@ -84,6 +89,7 @@ av_reanalyze <- function(
           data = data_group,
           treat_column = treat_column,
           cluster = cluster,
+          weights = weights,
           vcov_estimator = vcov_estimator,
           alpha = alpha,
           eval_n = eval_n
