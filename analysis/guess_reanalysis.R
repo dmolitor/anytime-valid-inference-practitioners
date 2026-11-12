@@ -7,8 +7,9 @@ suppressPackageStartupMessages({
   library(ggplot2)
   library(here)
   library(purrr)
+  library(readr)
 
-  suppressMessages({ devtools::load_all() })
+  suppressMessages({ load_all() })
 })
 
 set.seed(513062)
@@ -127,7 +128,7 @@ guess_itt_plot <- guess_itt_plot +
   theme(panel.grid.minor = element_blank())
 
 ggsave(
-  here::here("figures", "guess_reanalysis.png"),
+  here("figures", "guess_reanalysis.png"),
   plot = guess_itt_plot,
   width = 4,
   height = 5,
@@ -188,7 +189,7 @@ guess_itt_permuted_plot <- guess_itt_permuted_plot +
 
 suppressWarnings({
   ggsave(
-    here::here("figures", "guess_reanalysis_permuted.png"),
+    here("figures", "guess_reanalysis_permuted.png"),
     plot = guess_itt_permuted_plot,
     width = 4,
     height = 5,
@@ -237,10 +238,7 @@ guess_findings <- av_df |>
     full_n
   )
 
-dir.create(here::here("tables"), showWarnings = FALSE)
-utils::write.csv(
+write_csv(
   guess_findings,
-  here::here("tables", "guess_findings.csv"),
-  row.names = FALSE,
-  na = ""
+  here("tables", "guess_findings.csv")
 )

@@ -1,11 +1,14 @@
 suppressPackageStartupMessages({
   library(broom)
+  library(devtools)
   library(dplyr)
   library(fixest)
   library(ggplot2)
+  library(here)
+  library(readr)
   library(scales)
 
-  suppressMessages({ devtools::load_all() })
+  suppressMessages({ load_all() })
 })
 
 # This script replicates the primary ATE point estimates from Campos-Mercade et al.
@@ -265,7 +268,7 @@ campos_plot <- campos_plot +
   theme(panel.grid.minor = element_blank())
 
 ggsave(
-  here::here("figures", "campos_reanalysis.png"),
+  here("figures", "campos_reanalysis.png"),
   plot = campos_plot,
   width = 4,
   height = 5,
@@ -323,7 +326,7 @@ campos_permuted_plot <- suppressWarnings({
 
 suppressWarnings({
   ggsave(
-    here::here("figures", "campos_reanalysis_permuted.png"),
+    here("figures", "campos_reanalysis_permuted.png"),
     plot = campos_permuted_plot,
     width = 4,
     height = 5,
@@ -376,10 +379,7 @@ campos_findings <- av_df |>
     full_n
   )
 
-dir.create(here::here("tables"), showWarnings = FALSE)
-utils::write.csv(
+write_csv(
   campos_findings,
-  here::here("tables", "campos_findings.csv"),
-  row.names = FALSE,
-  na = ""
+  here("tables", "campos_findings.csv")
 )

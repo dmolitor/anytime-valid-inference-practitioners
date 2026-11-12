@@ -1,11 +1,14 @@
 suppressPackageStartupMessages({
   library(broom)
+  library(devtools)
   library(dplyr)
   library(fixest)
   library(ggplot2)
+  library(here)
+  library(readr)
   library(tidytext)
 
-  suppressMessages({ devtools::load_all() })
+  suppressMessages({ load_all() })
 })
 
 # This script replicates the treatment-effect estimates in panels A-C of
@@ -46,7 +49,7 @@ estimate_effects <- function(outcome, weight) {
   feols(
     reformulate(c("condition", controls), response = outcome),
     data = data_outcome,
-    weights = stats::as.formula(paste("~", weight)),
+    weights = as.formula(paste("~", weight)),
     vcov = "hetero"
   )
 }
@@ -105,7 +108,7 @@ voelkel_figure_2_results <- bind_rows(Map(
   theme_minimal() +
   theme(legend.position = "none")
 )
-ggsave(here::here("figures", "voelkel_original.png"), width = 13, height = 4)
+ggsave(here("figures", "voelkel_original.png"), width = 13, height = 4)
 
 # Reanalyze the 25 interventions in an anytime-valid manner.
 intervention_terms <- paste0(
@@ -188,10 +191,7 @@ voelkel_findings <- voelkel_av_results |>
     full_n
   )
 
-dir.create(here::here("tables"), showWarnings = FALSE)
-utils::write.csv(
+write_csv(
   voelkel_findings,
-  here::here("tables", "voelkel_findings.csv"),
-  row.names = FALSE,
-  na = ""
+  here("tables", "voelkel_findings.csv")
 )
