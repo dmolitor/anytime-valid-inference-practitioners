@@ -230,6 +230,10 @@ campos_df <- campos_mercade |>
   ) |>
   rename(treatment = monetary_incentive)
 
+# Figures 2 and 3 report normal-based 90% confidence intervals, implying a
+# two-sided 10% significance level for the corresponding rejection decision.
+campos_alpha <- 0.10
+
 # Reanalyze anytime-valid
 av_df <- av_reanalyze(
   formula = reformulate(
@@ -242,6 +246,8 @@ av_df <- av_reanalyze(
   data = campos_df,
   group = "outcome",
   vcov_estimator = "HC1",
+  alpha = campos_alpha,
+  alternative = "two.sided",
   eval_n = 200
 )
 
@@ -291,6 +297,8 @@ av_df_permuted <- av_reanalyze(
   data = campos_df_permuted,
   group = "outcome",
   vcov_estimator = "HC1",
+  alpha = campos_alpha,
+  alternative = "two.sided",
   eval_n = 200
 )
 
@@ -340,7 +348,7 @@ campos_fixed_findings <- treatment_effect_results |>
       TRUE ~ "Intention to vaccinate"
     ),
     fixed_estimate = estimate,
-    fixed_rejected = p_value < 0.05
+    fixed_rejected = p_value < campos_alpha
   )
 
 campos_findings <- av_df |>

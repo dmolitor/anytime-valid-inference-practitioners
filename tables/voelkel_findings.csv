@@ -1,43 +1,41 @@
 "study","finding","fixed_estimate","fixed_rejected","av_final_estimate","av_rejected","first_rejection_n","full_n"
-"Voelkel et al. (2024)","Alternative Control on partisan animosity",-1.77182124352261,TRUE,-1.77182124359054,FALSE,,31835
-"Voelkel et al. (2024)","Befriending Meditation on partisan animosity",-5.23267961220006,TRUE,-5.23267961227206,TRUE,6900,31835
-"Voelkel et al. (2024)","Bipartisan Joint Trivia Quiz on partisan animosity",-4.05493186268872,TRUE,-4.05493186275666,TRUE,10500,31835
-"Voelkel et al. (2024)","Common Economic Interests on partisan animosity",-1.18596081714978,FALSE,-1.18596081721778,FALSE,,31835
-"Voelkel et al. (2024)","Common Exhausted Majority Identity on partisan animosity",-10.2169474544866,TRUE,-10.2169474545528,TRUE,2400,31835
+"Voelkel et al. (2024)","Befriending Meditation on partisan animosity",-5.23267961220006,TRUE,-5.23267961227206,TRUE,5100,31835
+"Voelkel et al. (2024)","Bipartisan Joint Trivia Quiz on partisan animosity",-4.05493186268872,TRUE,-4.05493186275666,TRUE,9900,31835
+"Voelkel et al. (2024)","Common Economic Interests on partisan animosity",-1.18596081714978,TRUE,-1.18596081721778,FALSE,,31835
+"Voelkel et al. (2024)","Common Exhausted Majority Identity on partisan animosity",-10.2169474544866,TRUE,-10.2169474545528,TRUE,1500,31835
 "Voelkel et al. (2024)","Common National Identity on partisan animosity",-9.19666982655606,TRUE,-9.1966698266225,TRUE,3300,31835
-"Voelkel et al. (2024)","Correcting Democracy Misperceptions on partisan animosity",-6.08078699202935,TRUE,-6.08078699209787,TRUE,4200,31835
+"Voelkel et al. (2024)","Correcting Democracy Misperceptions on partisan animosity",-6.08078699202935,TRUE,-6.08078699209787,TRUE,3900,31835
 "Voelkel et al. (2024)","Correcting Division Misperceptions on partisan animosity",-8.1574478501959,TRUE,-8.1574478502641,TRUE,4200,31835
-"Voelkel et al. (2024)","Correcting Opportunism Misperceptions on partisan animosity",-6.00253077492726,TRUE,-6.0025307749955,TRUE,4200,31835
-"Voelkel et al. (2024)","Correcting Oppositional Misperceptions on partisan animosity",-2.97319923655225,TRUE,-2.9731992366206,TRUE,20100,31835
-"Voelkel et al. (2024)","Correcting Policy Misperceptions Chatbot on partisan animosity",-3.25810305631051,TRUE,-3.2581030563767,TRUE,5400,31835
+"Voelkel et al. (2024)","Correcting Opportunism Misperceptions on partisan animosity",-6.00253077492726,TRUE,-6.0025307749955,TRUE,2100,31835
+"Voelkel et al. (2024)","Correcting Oppositional Misperceptions on partisan animosity",-2.97319923655225,TRUE,-2.9731992366206,TRUE,18600,31835
+"Voelkel et al. (2024)","Correcting Policy Misperceptions Chatbot on partisan animosity",-3.25810305631051,TRUE,-3.2581030563767,TRUE,5100,31835
 "Voelkel et al. (2024)","Counterfactual Partisan Selves on partisan animosity",-1.75785076872674,TRUE,-1.75785076879609,FALSE,,31835
-"Voelkel et al. (2024)","Democratic Collapse Threat on partisan animosity",-4.76461288492322,TRUE,-4.76461288499107,TRUE,7800,31835
-"Voelkel et al. (2024)","Democratic System Justification on partisan animosity",-2.29303170921747,TRUE,-2.29303170928482,TRUE,5400,31835
-"Voelkel et al. (2024)","Describing a Likable Outpartisan on partisan animosity",-5.21171386574516,TRUE,-5.21171386581056,TRUE,11700,31835
-"Voelkel et al. (2024)","Moral Similarities and Differences on partisan animosity",-5.13873360127068,TRUE,-5.13873360133836,TRUE,8100,31835
-"Voelkel et al. (2024)","Outpartisans' Willingness to Learn on partisan animosity",-5.36902799146153,TRUE,-5.3690279915267,TRUE,6900,31835
-"Voelkel et al. (2024)","Outpartisans’ Experiences of Harm on partisan animosity",-2.05903313992456,TRUE,-2.0590331399922,TRUE,29100,31835
-"Voelkel et al. (2024)","Party Overlap on Policies on partisan animosity",-3.43028527834229,TRUE,-3.43028527841009,TRUE,9300,31835
+"Voelkel et al. (2024)","Democratic Collapse Threat on partisan animosity",-4.76461288492322,TRUE,-4.76461288499107,TRUE,5400,31835
+"Voelkel et al. (2024)","Democratic System Justification on partisan animosity",-2.29303170921747,TRUE,-2.29303170928482,TRUE,5100,31835
+"Voelkel et al. (2024)","Describing a Likable Outpartisan on partisan animosity",-5.21171386574516,TRUE,-5.21171386581056,TRUE,10800,31835
+"Voelkel et al. (2024)","Moral Similarities and Differences on partisan animosity",-5.13873360127068,TRUE,-5.13873360133836,TRUE,7800,31835
+"Voelkel et al. (2024)","Outpartisans' Willingness to Learn on partisan animosity",-5.36902799146153,TRUE,-5.3690279915267,TRUE,6300,31835
+"Voelkel et al. (2024)","Outpartisans’ Experiences of Harm on partisan animosity",-2.05903313992456,TRUE,-2.0590331399922,TRUE,26100,31835
+"Voelkel et al. (2024)","Party Overlap on Policies on partisan animosity",-3.43028527834229,TRUE,-3.43028527841009,TRUE,9000,31835
 "Voelkel et al. (2024)","Political Violence Inefficacy on partisan animosity",-0.869112830829598,FALSE,-0.869112830897403,FALSE,,31835
 "Voelkel et al. (2024)","Positive Contact Video on partisan animosity",-10.4659724303187,TRUE,-10.4659724303916,TRUE,1200,31835
-"Voelkel et al. (2024)","Pro-Democracy Bipartisan Elite Cues on partisan animosity",-2.00173451080385,TRUE,-2.00173451087186,TRUE,16500,31835
-"Voelkel et al. (2024)","Pro-Democracy Inparty Elite Cues on partisan animosity",-2.15107136834434,TRUE,-2.15107136841346,TRUE,21900,31835
+"Voelkel et al. (2024)","Pro-Democracy Bipartisan Elite Cues on partisan animosity",-2.00173451080385,TRUE,-2.00173451087186,TRUE,8700,31835
+"Voelkel et al. (2024)","Pro-Democracy Inparty Elite Cues on partisan animosity",-2.15107136834434,TRUE,-2.15107136841346,TRUE,15600,31835
 "Voelkel et al. (2024)","Reducing Outparty Electoral Threat on partisan animosity",0.61077989133733,FALSE,0.610779891271595,FALSE,,31835
 "Voelkel et al. (2024)","Sympathetic Personal Narratives on partisan animosity",-9.02940724720301,TRUE,-9.02940724726781,TRUE,4500,31835
 "Voelkel et al. (2024)","Utility of Outparty Empathy on partisan animosity",-7.03189952837547,TRUE,-7.0318995284452,TRUE,5100,31835
-"Voelkel et al. (2024)","Alternative Control on partisan violence",0.705060369893305,FALSE,0.705060369875649,FALSE,,31837
 "Voelkel et al. (2024)","Befriending Meditation on partisan violence",-0.499444833157282,FALSE,-0.499444833176366,FALSE,,31837
 "Voelkel et al. (2024)","Bipartisan Joint Trivia Quiz on partisan violence",-0.197339185474514,FALSE,-0.197339185492215,FALSE,,31837
 "Voelkel et al. (2024)","Common Economic Interests on partisan violence",-0.0484501266790867,FALSE,-0.0484501266966844,FALSE,,31837
 "Voelkel et al. (2024)","Common Exhausted Majority Identity on partisan violence",0.597103071429543,FALSE,0.597103071412066,FALSE,,31837
 "Voelkel et al. (2024)","Common National Identity on partisan violence",-0.654020028292908,FALSE,-0.654020028310293,FALSE,,31837
 "Voelkel et al. (2024)","Correcting Democracy Misperceptions on partisan violence",-1.61787038172434,TRUE,-1.61787038174221,FALSE,,31837
-"Voelkel et al. (2024)","Correcting Division Misperceptions on partisan violence",-2.78571678844914,TRUE,-2.78571678846676,TRUE,20700,31837
+"Voelkel et al. (2024)","Correcting Division Misperceptions on partisan violence",-2.78571678844914,TRUE,-2.78571678846676,TRUE,15600,31837
 "Voelkel et al. (2024)","Correcting Opportunism Misperceptions on partisan violence",0.755590790180894,FALSE,0.755590790162691,FALSE,,31837
-"Voelkel et al. (2024)","Correcting Oppositional Misperceptions on partisan violence",-0.939151082896632,FALSE,-0.939151082914372,TRUE,3000,31837
+"Voelkel et al. (2024)","Correcting Oppositional Misperceptions on partisan violence",-0.939151082896632,FALSE,-0.939151082914372,TRUE,2700,31837
 "Voelkel et al. (2024)","Correcting Policy Misperceptions Chatbot on partisan violence",-0.638399156534529,FALSE,-0.638399156551576,FALSE,,31837
 "Voelkel et al. (2024)","Counterfactual Partisan Selves on partisan violence",-0.212339317354841,FALSE,-0.21233931737278,FALSE,,31837
-"Voelkel et al. (2024)","Democratic Collapse Threat on partisan violence",2.2880080272413,TRUE,2.28800802722369,TRUE,28500,31837
+"Voelkel et al. (2024)","Democratic Collapse Threat on partisan violence",2.2880080272413,FALSE,2.28800802722369,FALSE,,31837
 "Voelkel et al. (2024)","Democratic System Justification on partisan violence",0.336348248835897,FALSE,0.336348248818218,FALSE,,31837
 "Voelkel et al. (2024)","Describing a Likable Outpartisan on partisan violence",1.27345602267604,FALSE,1.27345602265868,FALSE,,31837
 "Voelkel et al. (2024)","Moral Similarities and Differences on partisan violence",0.38776507194323,FALSE,0.387765071925461,FALSE,,31837
@@ -46,34 +44,33 @@
 "Voelkel et al. (2024)","Party Overlap on Policies on partisan violence",0.0807396498173012,FALSE,0.0807396497995583,FALSE,,31837
 "Voelkel et al. (2024)","Political Violence Inefficacy on partisan violence",0.256545652068454,FALSE,0.256545652050723,FALSE,,31837
 "Voelkel et al. (2024)","Positive Contact Video on partisan violence",-0.8191381663665,FALSE,-0.819138166385149,FALSE,,31837
-"Voelkel et al. (2024)","Pro-Democracy Bipartisan Elite Cues on partisan violence",-2.0044864684275,TRUE,-2.00448646844513,TRUE,15000,31837
+"Voelkel et al. (2024)","Pro-Democracy Bipartisan Elite Cues on partisan violence",-2.0044864684275,TRUE,-2.00448646844513,TRUE,5400,31837
 "Voelkel et al. (2024)","Pro-Democracy Inparty Elite Cues on partisan violence",-1.55885499903544,TRUE,-1.55885499905348,FALSE,,31837
 "Voelkel et al. (2024)","Reducing Outparty Electoral Threat on partisan violence",-0.678774228505842,FALSE,-0.678774228523124,FALSE,,31837
 "Voelkel et al. (2024)","Sympathetic Personal Narratives on partisan violence",0.20170019796956,FALSE,0.201700197952674,FALSE,,31837
 "Voelkel et al. (2024)","Utility of Outparty Empathy on partisan violence",0.295646821382175,FALSE,0.2956468213638,TRUE,900,31837
-"Voelkel et al. (2024)","Alternative Control on undemocratic practices",-0.500416692232252,FALSE,-0.500416692256304,FALSE,,31856
 "Voelkel et al. (2024)","Befriending Meditation on undemocratic practices",-0.401480875827604,FALSE,-0.401480875853514,FALSE,,31856
 "Voelkel et al. (2024)","Bipartisan Joint Trivia Quiz on undemocratic practices",0.363946934209339,FALSE,0.363946934185088,FALSE,,31856
 "Voelkel et al. (2024)","Common Economic Interests on undemocratic practices",1.39499730750576,FALSE,1.39499730748189,FALSE,,31856
-"Voelkel et al. (2024)","Common Exhausted Majority Identity on undemocratic practices",1.51712283477719,TRUE,1.51712283475323,FALSE,,31856
+"Voelkel et al. (2024)","Common Exhausted Majority Identity on undemocratic practices",1.51712283477719,FALSE,1.51712283475323,FALSE,,31856
 "Voelkel et al. (2024)","Common National Identity on undemocratic practices",-1.6327374437928,TRUE,-1.63273744381655,FALSE,,31856
-"Voelkel et al. (2024)","Correcting Democracy Misperceptions on undemocratic practices",-5.76177762913072,TRUE,-5.7617776291548,TRUE,6600,31856
-"Voelkel et al. (2024)","Correcting Division Misperceptions on undemocratic practices",-2.24271016853312,TRUE,-2.24271016855757,TRUE,28200,31856
-"Voelkel et al. (2024)","Correcting Opportunism Misperceptions on undemocratic practices",1.62027523235237,TRUE,1.62027523232793,FALSE,,31856
+"Voelkel et al. (2024)","Correcting Democracy Misperceptions on undemocratic practices",-5.76177762913072,TRUE,-5.7617776291548,TRUE,4500,31856
+"Voelkel et al. (2024)","Correcting Division Misperceptions on undemocratic practices",-2.24271016853312,TRUE,-2.24271016855757,TRUE,27000,31856
+"Voelkel et al. (2024)","Correcting Opportunism Misperceptions on undemocratic practices",1.62027523235237,FALSE,1.62027523232793,FALSE,,31856
 "Voelkel et al. (2024)","Correcting Oppositional Misperceptions on undemocratic practices",0.292077957075745,FALSE,0.292077957051846,FALSE,,31856
 "Voelkel et al. (2024)","Correcting Policy Misperceptions Chatbot on undemocratic practices",0.681506542135377,FALSE,0.681506542112155,FALSE,,31856
 "Voelkel et al. (2024)","Counterfactual Partisan Selves on undemocratic practices",0.939970967947372,FALSE,0.93997096792289,FALSE,,31856
 "Voelkel et al. (2024)","Democratic Collapse Threat on undemocratic practices",-4.74011521959239,TRUE,-4.74011521961661,TRUE,4800,31856
 "Voelkel et al. (2024)","Democratic System Justification on undemocratic practices",0.4320142459658,FALSE,0.432014245941635,FALSE,,31856
-"Voelkel et al. (2024)","Describing a Likable Outpartisan on undemocratic practices",1.85016111812357,TRUE,1.85016111810013,FALSE,,31856
+"Voelkel et al. (2024)","Describing a Likable Outpartisan on undemocratic practices",1.85016111812357,FALSE,1.85016111810013,FALSE,,31856
 "Voelkel et al. (2024)","Moral Similarities and Differences on undemocratic practices",0.580610132226385,FALSE,0.580610132202061,FALSE,,31856
 "Voelkel et al. (2024)","Outpartisans' Willingness to Learn on undemocratic practices",-0.589183654867655,FALSE,-0.589183654890862,FALSE,,31856
 "Voelkel et al. (2024)","Outpartisans’ Experiences of Harm on undemocratic practices",0.0862817462426102,FALSE,0.0862817462183446,FALSE,,31856
 "Voelkel et al. (2024)","Party Overlap on Policies on undemocratic practices",0.70034743305793,FALSE,0.700347433033567,FALSE,,31856
 "Voelkel et al. (2024)","Political Violence Inefficacy on undemocratic practices",-0.326631097686286,FALSE,-0.326631097710465,FALSE,,31856
 "Voelkel et al. (2024)","Positive Contact Video on undemocratic practices",-0.989986731517479,FALSE,-0.989986731543378,FALSE,,31856
-"Voelkel et al. (2024)","Pro-Democracy Bipartisan Elite Cues on undemocratic practices",-2.16531203478319,TRUE,-2.1653120348073,TRUE,21600,31856
+"Voelkel et al. (2024)","Pro-Democracy Bipartisan Elite Cues on undemocratic practices",-2.16531203478319,TRUE,-2.1653120348073,TRUE,15000,31856
 "Voelkel et al. (2024)","Pro-Democracy Inparty Elite Cues on undemocratic practices",-0.892728258025757,FALSE,-0.892728258050413,FALSE,,31856
-"Voelkel et al. (2024)","Reducing Outparty Electoral Threat on undemocratic practices",1.6868674896726,TRUE,1.6868674896492,FALSE,,31856
-"Voelkel et al. (2024)","Sympathetic Personal Narratives on undemocratic practices",-1.27299784870265,FALSE,-1.27299784872569,FALSE,,31856
+"Voelkel et al. (2024)","Reducing Outparty Electoral Threat on undemocratic practices",1.6868674896726,FALSE,1.6868674896492,FALSE,,31856
+"Voelkel et al. (2024)","Sympathetic Personal Narratives on undemocratic practices",-1.27299784870265,TRUE,-1.27299784872569,FALSE,,31856
 "Voelkel et al. (2024)","Utility of Outparty Empathy on undemocratic practices",0.0798524445889116,FALSE,0.0798524445639926,FALSE,,31856

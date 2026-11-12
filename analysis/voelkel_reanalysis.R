@@ -107,11 +107,18 @@ voelkel_figure_2_results <- bind_rows(Map(
 )
 ggsave(here::here("figures", "voelkel_original.png"), width = 13, height = 4)
 
-# Reanalyze every Figure 2 treatment contrast in an anytime-valid manner.
-condition_terms <- paste0(
+# Reanalyze the 25 interventions in an anytime-valid manner.
+intervention_terms <- paste0(
   "condition",
-  setdiff(levels(voelkel$condition), "Null Control")
+  setdiff(
+    levels(voelkel$condition),
+    c("Null Control", "Alternative Control")
+  )
 )
+
+# The preregistered tests for the 25 interventions are one-sided at 5% in the
+# hypothesized reduction direction.
+voelkel_alpha <- 0.05
 
 reanalyze_outcome <- function(outcome, outcome_label, weight) {
   data_outcome <- voelkel |>
@@ -120,9 +127,11 @@ reanalyze_outcome <- function(outcome, outcome_label, weight) {
   av_reanalyze(
     formula = reformulate(c("condition", controls), response = outcome),
     data = data_outcome,
-    treat_column = condition_terms,
+    treat_column = intervention_terms,
     weights = weight,
     vcov_estimator = "HC1",
+    alpha = voelkel_alpha,
+    alternative = "less",
     eval_n = 300
   ) |>
     mutate(
@@ -142,11 +151,16 @@ voelkel_av_results <- bind_rows(Map(
 
 # Save one standardized row per reanalyzed finding.
 voelkel_fixed_findings <- voelkel_figure_2_results |>
+  filter(treatment != "Alternative Control") |>
   transmute(
     outcome,
     treatment,
     fixed_estimate = estimate,
-    fixed_rejected = p_value < 0.05
+    fixed_rejected = if_else(
+      estimate < 0,
+      p_value / 2,
+      1 - p_value / 2
+    ) < voelkel_alpha
   )
 
 voelkel_findings <- voelkel_av_results |>

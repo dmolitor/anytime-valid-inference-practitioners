@@ -96,12 +96,17 @@ all_data <- bind_rows(
   mutate(filter(guess_india, news_type == "false"), country = "India")
 )
 
+# Tables 1 and 2 use two-sided tests with a 5% significance level.
+guess_alpha <- 0.05
+
 # Reanalyze anytime-valid
 av_df <- av_reanalyze(
   formula = perceived_accuracy ~ treatment + factor(headline_id),
   data = all_data,
   group = "country",
   cluster = "respondent_id",
+  alpha = guess_alpha,
+  alternative = "two.sided",
   eval_n = 50
 )
 
@@ -160,6 +165,8 @@ av_df_permuted <- av_reanalyze(
   data = all_data_permuted,
   group = "country",
   cluster = "respondent_id",
+  alpha = guess_alpha,
+  alternative = "two.sided",
   eval_n = 50
 )
 
@@ -199,7 +206,7 @@ guess_fixed_findings <- itt_results |>
   transmute(
     country = sample,
     fixed_estimate = estimate,
-    fixed_rejected = p_value < 0.05
+    fixed_rejected = p_value < guess_alpha
   )
 
 guess_findings <- av_df |>
