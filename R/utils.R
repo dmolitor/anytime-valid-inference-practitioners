@@ -7,8 +7,13 @@ av_reanalysis_group <- function(
   weights = NULL,
   vcov_estimator = NULL,
   alpha = 0.05,
+  alternative = c("two.sided", "less", "greater"),
   eval_n = 5
 ) {
+  alternative <- match.arg(alternative)
+  cs_alpha <- if (alternative == "two.sided") alpha else 2 * alpha
+  if (cs_alpha >= 1) stop("`alpha` must be less than 0.5 for a one-sided test.")
+
   if (is.null(cluster)) {
     clusters <- 1:nrow(data)
     eval_seq <- unique(c(seq(eval_n, nrow(data), by = eval_n), nrow(data)))
@@ -20,7 +25,7 @@ av_reanalysis_group <- function(
   g_optimal <- avlm::optimal_g(
     n = last(eval_seq),
     number_of_coefficients = ncol(stats::model.matrix(formula, data)),
-    alpha = alpha
+    alpha = cs_alpha
   )
   # Perform sequential inference
   results_seq <- lapply(
@@ -38,10 +43,14 @@ av_reanalysis_group <- function(
       }
       av_estimate <- suppressWarnings({
         av_model |>
-        broom::tidy(conf.int = TRUE) |> 
+        broom::tidy(conf.int = TRUE, conf.level = 1 - cs_alpha) |>
         dplyr::mutate(
           "n" = index,
-          "stat_sig" = conf.low > 0 | conf.high < 0,
+          "stat_sig" = dplyr::case_when(
+            alternative == "two.sided" ~ conf.low > 0 | conf.high < 0,
+            alternative == "less" ~ conf.high < 0,
+            alternative == "greater" ~ conf.low > 0
+          ),
           "index" = clusters[[index]]
         ) |>
         dplyr::filter(term %in% treat_column)
@@ -65,8 +74,11 @@ av_reanalyze <- function(
   weights = NULL,
   vcov_estimator = NULL,
   alpha = 0.05,
+  alternative = c("two.sided", "less", "greater"),
   eval_n = 5
 ) {
+  alternative <- match.arg(alternative)
+
   if (is.null(group)) {
     results <- av_reanalysis_group(
       formula = formula,
@@ -76,6 +88,7 @@ av_reanalyze <- function(
       weights = weights,
       vcov_estimator = vcov_estimator,
       alpha = alpha,
+      alternative = alternative,
       eval_n = eval_n
     )
   } else {
@@ -92,6 +105,7 @@ av_reanalyze <- function(
           weights = weights,
           vcov_estimator = vcov_estimator,
           alpha = alpha,
+          alternative = alternative,
           eval_n = eval_n
         )
         group_results <- dplyr::mutate(group_results, {{group}} := g)
@@ -105,6 +119,7 @@ av_reanalyze <- function(
   attr(results, "group") <- group
   attr(results, "cluster") <- cluster
   attr(results, "alpha") <- alpha
+  attr(results, "alternative") <- alternative
   return(results)
 }
 
