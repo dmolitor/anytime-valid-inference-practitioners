@@ -6,3 +6,5 @@
 ^data-raw$
 ^analysis$
 ^figures$
+^apsr\.md$
+^tables$

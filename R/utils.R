@@ -16,10 +16,43 @@ av_reanalysis_group <- function(
 
   if (is.null(cluster)) {
     clusters <- 1:nrow(data)
-    eval_seq <- unique(c(seq(eval_n, nrow(data), by = eval_n), nrow(data)))
+    horizon <- nrow(data)
   } else {
     clusters <- unique(data[[cluster]])
-    eval_seq <- unique(c(seq(eval_n, length(clusters), by = eval_n), length(clusters)))
+    horizon <- length(clusters)
+  }
+  if (horizon < 1) stop("`data` must contain at least one observation or cluster.")
+  if (eval_n < 1) stop("`eval_n` must be a positive integer.")
+
+  first_eval <- min(eval_n, horizon)
+  eval_seq <- unique(c(seq(first_eval, horizon, by = eval_n), horizon))
+
+  # A small prefix can contain only one observed level of a factor, in which
+  # case stats::lm() cannot yet construct the requested model matrix. Start at
+  # the first scheduled look for which the formula is defined. Because samples
+  # are nested, all later looks retain those observed levels.
+  model_is_defined <- vapply(
+    eval_seq,
+    function(index) {
+      data_i <- data |> slice_n(n = index, cluster = cluster)
+      tryCatch(
+        {
+          model_frame_i <- stats::model.frame(
+            formula,
+            data_i,
+            drop.unused.levels = TRUE
+          )
+          stats::model.matrix(formula, model_frame_i)
+          TRUE
+        },
+        error = function(e) FALSE
+      )
+    },
+    logical(1)
+  )
+  eval_seq <- eval_seq[model_is_defined]
+  if (length(eval_seq) == 0) {
+    stop("The regression formula is not defined for any scheduled sample size.")
   }
   # Determine the optimal tuning parameter g _AHEAD_ of analysis
   g_optimal <- avlm::optimal_g(
@@ -243,4 +276,135 @@ slice_n <- function(data, n, cluster = NULL) {
         match(.data[[cluster]], unique(.data[[cluster]])) <= n
       )
   }
+}
+
+# Run one fixed-sample and anytime-valid specification and return one row per
+# requested finding. This is an internal helper used by the analysis scripts.
+analyze_spec <- function(
+  data,
+  formula,
+  terms,
+  finding_labels,
+  study,
+  cluster = NULL,
+  weights = NULL,
+  alpha = 0.05,
+  alternative = "two.sided",
+  eval_n = 100
+) {
+  if (length(terms) != length(finding_labels)) {
+    stop("`terms` and `finding_labels` must have the same length.")
+  }
+  if (!alternative %in% c("two.sided", "less", "greater")) {
+    stop("`alternative` must be 'two.sided', 'less', or 'greater'.")
+  }
+
+  needed <- unique(c(all.vars(formula), cluster, weights))
+  missing_variables <- setdiff(needed, names(data))
+  if (length(missing_variables) > 0) {
+    stop("Missing analysis variables: ", paste(missing_variables, collapse = ", "))
+  }
+  data <- data |>
+    dplyr::filter(dplyr::if_all(dplyr::all_of(needed), ~ !is.na(.x)))
+  if (nrow(data) == 0) stop("No complete observations remain for this model.")
+
+  # None of the APSR 2026 archives supplies a respondent recruitment timestamp.
+  # Use the script's fixed seed to create a reproducible random arrival order,
+  # preserving respondent clusters when applicable.
+  if (is.null(cluster)) {
+    data <- data[sample(seq_len(nrow(data))), , drop = FALSE]
+  } else {
+    cluster_order <- sample(unique(data[[cluster]]))
+    data <- data |>
+      dplyr::arrange(match(.data[[cluster]], cluster_order))
+  }
+
+  model_terms <- colnames(stats::model.matrix(formula, data))
+  missing_terms <- setdiff(terms, model_terms)
+  if (length(missing_terms) > 0) {
+    stop("Requested coefficient(s) not in model: ", paste(missing_terms, collapse = ", "))
+  }
+
+  # Used only by the lightweight repository readiness check. It validates the
+  # data, formula, target terms, labels, and cluster/weight variables without
+  # fitting either the fixed-sample or anytime-valid model.
+  if (isTRUE(getOption("avdata.validate_only", FALSE))) {
+    return(dplyr::tibble(
+      study = study,
+      finding = finding_labels,
+      fixed_estimate = NA_real_,
+      fixed_rejected = NA,
+      av_final_estimate = NA_real_,
+      av_rejected = NA,
+      first_rejection_n = NA_integer_,
+      full_n = if (is.null(cluster)) {
+        nrow(data)
+      } else {
+        dplyr::n_distinct(data[[cluster]])
+      }
+    ))
+  }
+
+  fixed_args <- list(
+    fml = formula,
+    data = data,
+    vcov = if (is.null(cluster)) {
+      "hetero"
+    } else {
+      stats::as.formula(paste("~", cluster))
+    }
+  )
+  if (!is.null(weights)) fixed_args$weights <- data[[weights]]
+  fixed_model <- do.call(fixest::feols, fixed_args)
+
+  fixed <- broom::tidy(fixed_model) |>
+    dplyr::filter(term %in% terms) |>
+    dplyr::mutate(
+      finding = dplyr::recode(term, !!!stats::setNames(finding_labels, terms)),
+      fixed_rejected = dplyr::case_when(
+        alternative == "two.sided" ~ p.value < alpha,
+        alternative == "less" & estimate < 0 ~ p.value / 2 < alpha,
+        alternative == "less" ~ 1 - p.value / 2 < alpha,
+        alternative == "greater" & estimate > 0 ~ p.value / 2 < alpha,
+        TRUE ~ 1 - p.value / 2 < alpha
+      )
+    ) |>
+    dplyr::transmute(term, finding, fixed_estimate = estimate, fixed_rejected)
+
+  av <- av_reanalyze(
+    formula = formula,
+    data = data,
+    treat_column = terms,
+    cluster = cluster,
+    weights = weights,
+    vcov_estimator = if (is.null(cluster)) "HC1" else NULL,
+    alpha = alpha,
+    alternative = alternative,
+    eval_n = eval_n
+  )
+
+  av |>
+    dplyr::group_by(term) |>
+    dplyr::summarize(
+      av_final_estimate = estimate[which.max(n)],
+      av_rejected = any(stat_sig %in% TRUE),
+      first_rejection_n = if (any(stat_sig %in% TRUE)) {
+        min(n[stat_sig %in% TRUE])
+      } else {
+        NA_integer_
+      },
+      full_n = max(n),
+      .groups = "drop"
+    ) |>
+    dplyr::left_join(fixed, by = "term", relationship = "one-to-one") |>
+    dplyr::transmute(
+      study,
+      finding,
+      fixed_estimate,
+      fixed_rejected,
+      av_final_estimate,
+      av_rejected,
+      first_rejection_n,
+      full_n
+    )
 }

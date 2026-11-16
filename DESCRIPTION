@@ -13,6 +13,9 @@ Imports:
     avlm,
     broom,
     dplyr,
+    fixest,
     ggplot2
+Suggests:
+    readxl
 LazyData: true
 Config/roxygen2/version: 8.1.1

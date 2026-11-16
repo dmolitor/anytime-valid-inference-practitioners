@@ -116,3 +116,166 @@
 #'   386(6719), eadh4764. \doi{10.1126/science.adh4764}. Replication data:
 #'   \doi{10.17605/OSF.IO/JZBNT}.
 "voelkel"
+
+#' Electoral gender-quota experiment
+#'
+#' Minimal respondent-level data for the quota-treatment effects on substantive
+#' and procedural legitimacy in Clayton et al. (2026).
+#'
+#' @format A data frame with 13,859 rows and 7 variables: `respondent_id`,
+#'   `treatment`, `substantive_legitimacy`, `procedural_legitimacy`, `gender`,
+#'   `left_right`, and `country`.
+#' @source Clayton et al. (2026), *American Political Science Review*.
+#'   \doi{10.7910/DVN/D67GRI}
+"clayton"
+
+#' Tax-compliance marketing experiment
+#'
+#' Minimal vendor-level data for the receipt outcome in Martin et al. (2026).
+#'
+#' @format A data frame with 12,365 rows and 8 variables: respondent, market,
+#'   enumerator and block identifiers; three mutually exclusive treatment
+#'   indicators; and the recent-receipt outcome.
+#' @source Martin et al. (2026), *American Political Science Review*.
+#'   \doi{10.7910/DVN/O9NYHN}
+"martin"
+
+#' Smoke-and-mirrors public experiment
+#'
+#' Minimal respondent-level data for the three rhetorical treatments and the
+#' certainty, outrage, and punishment outcomes in Morse et al. (2026).
+#'
+#' @format A data frame with 2,936 rows and 5 variables.
+#' @source Morse et al. (2026), *American Political Science Review*.
+#'   \doi{10.7910/DVN/NXB0W0}
+"morse"
+
+#' Institutional-recognition desk-officer survey
+#'
+#' Minimal officer-level data for Tables 1--3 in Kruks-Wisner et al. (2026).
+#'
+#' @format A data frame with 180 rows and 15 variables, including treatment,
+#'   stratification variables, and eleven institutional-capacity outcomes.
+#' @source Kruks-Wisner et al. (2026), *American Political Science Review*.
+#'   \doi{10.7910/DVN/AVXHJI}
+"kruks_wisner_survey"
+
+#' Institutional-recognition administrative outcomes
+#'
+#' Minimal police-station-month data for Figure 3 in Kruks-Wisner et al. (2026).
+#'
+#' @format A data frame with 1,980 rows and 10 variables.
+#' @source Kruks-Wisner et al. (2026), *American Political Science Review*.
+#'   \doi{10.7910/DVN/AVXHJI}
+"kruks_wisner_admin"
+
+#' Jerusalem state-legitimacy conjoint experiment
+#'
+#' Minimal profile-level data for the conjoint estimates in Bagdanov et al.
+#' (2026), including respondent identifiers, legitimacy ratings, randomized
+#' profile attributes, and the other profile dimensions.
+#'
+#' @format A data frame with 7,530 rows and 7 variables.
+#' @source Bagdanov et al. (2026), *American Political Science Review*.
+#'   \doi{10.7910/DVN/CIDZ9H}
+"bagdanov"
+
+#' MENA categorization experiments
+#'
+#' Minimal combined data for selected headline outcomes in the two experiments
+#' reported by Durso et al. (2026).
+#'
+#' @format A data frame with 697 rows and 6 variables: respondent and study
+#'   identifiers, categorization-threat assignment, and three outcomes.
+#' @source Durso et al. (2026), *American Political Science Review*.
+#'   \doi{10.7910/DVN/H62FLL}
+"durso"
+
+#' Race, democracy, and war experiment
+#'
+#' Minimal Study 1 data for the democracy and target-race effects reported by
+#' Tomz et al. (2026).
+#'
+#' @format A data frame with 1,626 rows and 9 variables.
+#' @source Tomz et al. (2026), *American Political Science Review*.
+#'   \doi{10.7910/DVN/NHOUXJ}
+"tomz"
+
+#' Media-literacy field experiment
+#'
+#' Minimal student-level data for the seven primary endline indices in Amar et
+#' al. (2026), with treatment, library strata, and classroom clusters.
+#'
+#' @format A data frame with 13,591 rows and 11 variables.
+#' @source Amar et al. (2026), *American Political Science Review*.
+#'   \doi{10.7910/DVN/G2BK1G}
+"amar"
+
+#' Demographic-dominance survey experiment
+#'
+#' Minimal respondent-level data for the authority outcome in Figure 6 of
+#' Heinze et al. (2026).
+#'
+#' @format A data frame with 2,366 rows and 4 variables.
+#' @source Heinze et al. (2026), *American Political Science Review*.
+#'   \doi{10.7910/DVN/QGH7P4}
+"heinze"
+
+#' Symbolic climate-policy experiment
+#'
+#' Minimal Study 3 data for the highway and carbon-tax support models in Tallent
+#' et al. (2026), including preregistered controls and survey weights.
+#'
+#' @format A data frame with 3,300 rows and 15 variables.
+#' @source Tallent et al. (2026), *American Political Science Review*.
+#'   \doi{10.7910/DVN/CFAQUC}
+"tallent"
+
+#' Sierra Leone electoral-rules field experiment
+#'
+#' Minimal respondent-level data for Table 1 in Ahuja and McClendon (2026).
+#'
+#' @format A data frame with 737 rows and 7 variables.
+#' @source Ahuja and McClendon (2026), *American Political Science Review*.
+#'   \doi{10.7910/DVN/ACMM3W}
+"ahuja"
+
+#' Medellin state-building experiment
+#'
+#' Minimal sector-level data for the six primary legitimacy and governance
+#' outcomes in Table 3 of Blattman et al. (2026).
+#'
+#' @format A data frame with 80 rows and 14 variables.
+#' @source Blattman et al. (2026), *American Political Science Review*.
+#'   \doi{10.7910/DVN/G2QBDY}
+"blattman"
+
+#' Election-procedure conjoint experiment
+#'
+#' Minimal long-form conjoint data for the party-specific attribute effects in
+#' Figure 7 of Clinton (2026).
+#'
+#' @format A data frame with 75,300 rows and 9 variables.
+#' @source Clinton (2026), *American Political Science Review*.
+#'   \doi{10.7910/DVN/FADR69}
+"clinton"
+
+#' Korean military-battle experiments
+#'
+#' Long-form outcome data for the two vignette experiments in Joseph et al.
+#' (2026), including partisan-agreement and incumbent-party assignments.
+#'
+#' @format A data frame with 8,868 rows and 6 variables.
+#' @source Joseph et al. (2026), *American Political Science Review*.
+#'   \doi{10.7910/DVN/R9DWGH}
+"joseph"
+
+#' Electoral-reform vignette experiment
+#'
+#' Minimal respondent-level first-vignette data for the voice and governability
+#' panels in Figures 5--6 of Mayne and Singh (2026).
+#'
+#' @format A data frame with 4,179 rows and 7 variables.
+#' @source Mayne and Singh (2026), *American Political Science Review*.
+#'   \doi{10.7910/DVN/ZQNHB1}
+"mayne"
