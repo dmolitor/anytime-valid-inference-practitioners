@@ -1,0 +1,16 @@
+study,finding,fixed_estimate,fixed_rejected,av_final_estimate,av_rejected,first_rejection_n,full_n
+Kruks-Wisner et al. (2026),Women-run help desk on hd_atdesk,-0.01125590318839689,FALSE,-0.011255903188396952,FALSE,NA,105
+Kruks-Wisner et al. (2026),Women-run help desk on hoursopen,-0.6689716733566401,FALSE,-0.668971673356653,FALSE,NA,116
+Kruks-Wisner et al. (2026),Women-run help desk on trainingnumber,0.9281697493570255,FALSE,0.9281697493570247,FALSE,NA,109
+Kruks-Wisner et al. (2026),Women-run help desk on hd_room,0.14560490577579815,TRUE,0.14560490577579738,FALSE,NA,117
+Kruks-Wisner et al. (2026),Women-run help desk on hd_outside,-0.15193786477853577,FALSE,-0.1519378647785362,FALSE,NA,93
+Kruks-Wisner et al. (2026),Women-run help desk on toilet,-0.04317611697704281,FALSE,-0.0431761169770433,FALSE,NA,117
+Kruks-Wisner et al. (2026),Women-run help desk on banner_out,-0.03163839253519979,FALSE,-0.031638392535199615,FALSE,NA,105
+Kruks-Wisner et al. (2026),Women-run help desk on banner_in,0.17564985001928055,TRUE,0.17564985001928102,FALSE,NA,105
+Kruks-Wisner et al. (2026),Women-run help desk on documentation,0.2082164332984456,FALSE,0.2082164332984501,FALSE,NA,104
+Kruks-Wisner et al. (2026),Women-run help desk on hdfurniture,0.3116108139907606,FALSE,0.31161081399076007,FALSE,NA,105
+Kruks-Wisner et al. (2026),Women-run help desk on hditems,0.6248598694105041,TRUE,0.6248598694105019,FALSE,NA,105
+Kruks-Wisner et al. (2026),Regular help desk on cases against women,0.09523606595761336,FALSE,0.09523606595763648,FALSE,NA,180
+Kruks-Wisner et al. (2026),Women-run help desk on cases against women,1.0144966735918635,TRUE,1.0144966735918834,FALSE,NA,180
+Kruks-Wisner et al. (2026),Regular help desk on cases filed by women,0.0726455859933992,FALSE,0.07264558599340502,FALSE,NA,180
+Kruks-Wisner et al. (2026),Women-run help desk on cases filed by women,0.47574840846371114,TRUE,0.47574840846371563,FALSE,NA,180

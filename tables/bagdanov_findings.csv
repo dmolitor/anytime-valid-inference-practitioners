@@ -1,0 +1,4 @@
+study,finding,fixed_estimate,fixed_rejected,av_final_estimate,av_rejected,first_rejection_n,full_n
+Bagdanov et al. (2026),Community-center attribute,-1.173298008115279,TRUE,-1.1732980081155586,TRUE,550,1255
+Bagdanov et al. (2026),Police attribute,-6.234997863446785,TRUE,-6.234997863447216,TRUE,100,1255
+Bagdanov et al. (2026),Voting attribute,-2.6194652711115696,TRUE,-2.6194652711117365,TRUE,300,1255

@@ -1,0 +1,8 @@
+study,finding,fixed_estimate,fixed_rejected,av_final_estimate,av_rejected,first_rejection_n,full_n
+Amar et al. (2026),Media literacy on awareness,-0.010996364277246547,FALSE,-0.010996364277244102,TRUE,30,583
+Amar et al. (2026),Media literacy on accuracy_discernment,0.31510727630315444,TRUE,0.3151072763031042,TRUE,30,583
+Amar et al. (2026),Media literacy on sharing_discernment,0.2065776505278848,TRUE,0.2065776505278987,TRUE,40,583
+Amar et al. (2026),Media literacy on health_preferences,0.2071211626287634,TRUE,0.20712116262874783,TRUE,120,583
+Amar et al. (2026),Media literacy on source_discernment,0.21017982152539672,TRUE,0.21017982152536369,TRUE,40,583
+Amar et al. (2026),Media literacy on engagement_attitude,0.1047972999071995,TRUE,0.1047972999071748,TRUE,30,583
+Amar et al. (2026),Media literacy on engagement_behavior,0.0181520296843114,FALSE,0.01815202968432954,TRUE,30,583

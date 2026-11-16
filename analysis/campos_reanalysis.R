@@ -11,6 +11,8 @@ suppressPackageStartupMessages({
   suppressMessages({ load_all() })
 })
 
+set.seed(903249)
+
 # This script replicates the primary ATE point estimates from Campos-Mercade et al.
 # but does so in an anytime-valid manner. We also include a null-hypothesis
 # test by randomly permuting the assigned treatment and ensure our estimates

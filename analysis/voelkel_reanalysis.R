@@ -11,6 +11,8 @@ suppressPackageStartupMessages({
   suppressMessages({ load_all() })
 })
 
+set.seed(72973)
+
 # This script replicates the treatment-effect estimates in panels A-C of
 # Figure 2 in Voelkel et al. (2024) and reanalyzes them sequentially.
 

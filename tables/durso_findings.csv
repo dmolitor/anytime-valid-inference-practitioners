@@ -1,0 +1,7 @@
+study,finding,fixed_estimate,fixed_rejected,av_final_estimate,av_rejected,first_rejection_n,full_n
+Durso et al. (2026),Study 1 categorization threat on foreign_policy,0.1009057971014492,TRUE,0.10090579710144904,FALSE,NA,258
+Durso et al. (2026),Study 1 categorization threat on participation,0.052717391304347744,FALSE,0.05271739130434797,FALSE,NA,258
+Durso et al. (2026),Study 1 categorization threat on issue_importance,0.11874999999999987,TRUE,0.11874999999999986,TRUE,200,258
+Durso et al. (2026),Study 2 categorization threat on foreign_policy,0.07355144855144863,FALSE,0.07355144855144839,FALSE,NA,297
+Durso et al. (2026),Study 2 categorization threat on participation,0.08266733266733281,TRUE,0.08266733266733246,FALSE,NA,297
+Durso et al. (2026),Study 2 categorization threat on issue_importance,0.0255994005994007,FALSE,0.025599400599400593,FALSE,NA,297

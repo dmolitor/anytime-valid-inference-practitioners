@@ -33,7 +33,8 @@ summary_findings <- findings_df |>
     summary_findings,
     aes(x = pct_sample_saved)
   ) +
-  geom_histogram(bins = 15) +
+  geom_histogram(aes(y = after_stat(density)), bins = 15) +
+  geom_density(color = "blue", linewidth = 1) +
   scale_x_continuous(labels = label_percent()) +
   theme_minimal() +
   labs(x = "Sample saved", y = "Count")

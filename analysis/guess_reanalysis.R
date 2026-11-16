@@ -12,7 +12,7 @@ suppressPackageStartupMessages({
   suppressMessages({ load_all() })
 })
 
-set.seed(513062)
+set.seed(907277)
 
 # This script replicates the primary ITT point estimates from Guess et al.
 # but does so in an anytime-valid manner. We also include a null-hypothesis
