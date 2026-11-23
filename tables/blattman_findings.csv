@@ -1,7 +1,0 @@
-study,finding,fixed_estimate,fixed_rejected,av_final_estimate,av_rejected,first_rejection_n,full_n
-Blattman et al. (2026),State-building treatment on state_legitimacy,0.015930107563755888,FALSE,0.01593010756375561,FALSE,NA,80
-Blattman et al. (2026),State-building treatment on state_actor_legitimacy,0.013546748089694851,FALSE,0.013546748089695077,FALSE,NA,80
-Blattman et al. (2026),State-building treatment on combined_legitimacy,-9.263992647541486e-4,FALSE,-9.263992647534447e-4,FALSE,NA,80
-Blattman et al. (2026),State-building treatment on governance_difference,-0.02453833941448413,FALSE,-0.02453833941448414,FALSE,NA,80
-Blattman et al. (2026),State-building treatment on mayor_governance,-0.010574120632921848,FALSE,-0.010574120632921683,FALSE,NA,80
-Blattman et al. (2026),State-building treatment on combined_governance,0.009946884581061652,FALSE,0.009946884581061747,FALSE,NA,80

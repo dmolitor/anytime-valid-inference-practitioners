@@ -5,7 +5,10 @@
 \alias{mayne}
 \title{Electoral-reform vignette experiment}
 \format{
-A data frame with 4,179 rows and 7 variables.
+A data frame with 19,182 rows and 10 variables: respondent and
+condition identifiers; randomized vignette order; gender, age, and
+education controls; and voice, governability, responsiveness, and overall-
+preference outcomes.
 }
 \source{
 Mayne and Singh (2026), \emph{American Political Science Review}.
@@ -15,7 +18,8 @@ Mayne and Singh (2026), \emph{American Political Science Review}.
 mayne
 }
 \description{
-Minimal respondent-level first-vignette data for the voice and governability
-panels in Figures 5--6 of Mayne and Singh (2026).
+Minimal long-form data for the between- and within-subject ITTs in Figures
+5--8 and Appendix Tables SM10, SM12, SM14, and SM16 of Mayne and Singh
+(2026).
 }
 \keyword{datasets}

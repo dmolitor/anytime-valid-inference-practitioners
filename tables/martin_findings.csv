@@ -1,4 +1,0 @@
-study,finding,fixed_estimate,fixed_rejected,av_final_estimate,av_rejected,first_rejection_n,full_n
-Martin et al. (2026),Bottom-up treatment,0.10446671599190825,TRUE,0.10446671599190625,TRUE,16,128
-Martin et al. (2026),Combined treatment,0.057109295735017655,FALSE,0.05710929573503031,FALSE,NA,128
-Martin et al. (2026),Top-down treatment,0.07582788958378561,TRUE,0.07582788958378686,FALSE,NA,128

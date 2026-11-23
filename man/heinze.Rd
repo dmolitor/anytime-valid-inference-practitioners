@@ -5,7 +5,9 @@
 \alias{heinze}
 \title{Demographic-dominance survey experiment}
 \format{
-A data frame with 2,366 rows and 4 variables.
+A data frame with 2,366 rows and 15 variables: a respondent
+identifier; male-leader and dominant-caste treatment indicators; three
+outcomes; and the nine pre-specified adjustment variables.
 }
 \source{
 Heinze et al. (2026), \emph{American Political Science Review}.
@@ -15,7 +17,8 @@ Heinze et al. (2026), \emph{American Political Science Review}.
 heinze
 }
 \description{
-Minimal respondent-level data for the authority outcome in Figure 6 of
-Heinze et al. (2026).
+Minimal respondent-level data for the covariate-adjusted authority,
+pliability, and backlash estimates in Appendix Table F.4 of Heinze et al.
+(2026).
 }
 \keyword{datasets}

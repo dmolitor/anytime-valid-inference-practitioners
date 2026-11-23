@@ -5,7 +5,9 @@
 \alias{joseph}
 \title{Korean military-battle experiments}
 \format{
-A data frame with 8,868 rows and 6 variables.
+A data frame with 8,868 rows and 6 variables: respondent and study
+identifiers; partisan-agreement and incumbent-party assignments; outcome
+name; and outcome value.
 }
 \source{
 Joseph et al. (2026), \emph{American Political Science Review}.
@@ -15,7 +17,7 @@ Joseph et al. (2026), \emph{American Political Science Review}.
 joseph
 }
 \description{
-Long-form outcome data for the two vignette experiments in Joseph et al.
-(2026), including partisan-agreement and incumbent-party assignments.
+Minimal long-form outcome data for the two pooled experimental models in
+Table 1 of Joseph et al. (2026).
 }
 \keyword{datasets}

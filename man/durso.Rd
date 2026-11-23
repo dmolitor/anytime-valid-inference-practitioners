@@ -5,8 +5,10 @@
 \alias{durso}
 \title{MENA categorization experiments}
 \format{
-A data frame with 697 rows and 6 variables: respondent and study
-identifiers, categorization-threat assignment, and three outcomes.
+A data frame with 697 rows and 34 variables: respondent and study
+identifiers; the three-arm Study 1 condition; categorization-threat
+assignment; 28 Study 1 foreign-policy, participation, issue-importance,
+and efficacy outcomes; and two additional Study 2 outcomes.
 }
 \source{
 Durso et al. (2026), \emph{American Political Science Review}.
@@ -16,7 +18,7 @@ Durso et al. (2026), \emph{American Political Science Review}.
 durso
 }
 \description{
-Minimal combined data for selected headline outcomes in the two experiments
-reported by Durso et al. (2026).
+Minimal combined data for all Study 1 outcomes reported in Appendix Tables
+C.16-C.23 and selected Study 2 outcomes reported by Durso et al. (2026).
 }
 \keyword{datasets}

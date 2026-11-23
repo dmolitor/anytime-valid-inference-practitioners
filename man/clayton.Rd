@@ -5,19 +5,29 @@
 \alias{clayton}
 \title{Electoral gender-quota experiment}
 \format{
-A data frame with 13,859 rows and 7 variables: \code{respondent_id},
-\code{treatment}, \code{substantive_legitimacy}, \code{procedural_legitimacy}, \code{gender},
-\code{left_right}, and \code{country}.
+A data frame with 13,859 rows and 6 variables:
+\describe{
+\item{respondent_id}{A unique respondent identifier.}
+\item{issue}{The vignette issue: sexual harassment or animal mistreatment.}
+\item{treatment}{The randomized council composition: all-male,
+gender-balanced, or quota-elected gender-balanced.}
+\item{substantive_legitimacy}{The substantive-legitimacy outcome,
+standardized within country.}
+\item{procedural_legitimacy}{The procedural-legitimacy outcome,
+standardized within country.}
+\item{country}{The respondent's country.}
+}
 }
 \source{
-Clayton et al. (2026), \emph{American Political Science Review}.
-\doi{10.7910/DVN/D67GRI}
+Clayton, O'Brien, and Piscopo (2026), \emph{American Political Science
+Review}. \doi{10.1017/S0003055425000176}. Replication data:
+\doi{10.7910/DVN/D67GRI}.
 }
 \usage{
 clayton
 }
 \description{
-Minimal respondent-level data for the quota-treatment effects on substantive
-and procedural legitimacy in Clayton et al. (2026).
+Minimal respondent-level data for the council-composition treatment effects
+on substantive and procedural legitimacy in Clayton et al. (2026).
 }
 \keyword{datasets}

@@ -14,7 +14,8 @@ Imports:
     broom,
     dplyr,
     fixest,
-    ggplot2
+    ggplot2,
+    sandwich
 Suggests:
     readxl
 LazyData: true

@@ -1,9 +1,0 @@
-study,finding,fixed_estimate,fixed_rejected,av_final_estimate,av_rejected,first_rejection_n,full_n
-Tallent et al. (2026),Costly plus symbolic on highway support,0.4942391879579394,TRUE,0.49423918795799127,TRUE,300,3300
-Tallent et al. (2026),Costly without symbolic on highway support,-0.23748758602092224,TRUE,-0.2374875860208805,TRUE,1100,3300
-Tallent et al. (2026),Pure symbolic on highway support,1.2377626800963921,TRUE,1.2377626800964328,TRUE,150,3300
-Tallent et al. (2026),Symbolic without costly on highway support,0.9699648548251212,TRUE,0.9699648548251629,TRUE,150,3300
-Tallent et al. (2026),Costly plus symbolic on carbon-tax support,0.3028994292025429,TRUE,0.3028994292025416,TRUE,700,3300
-Tallent et al. (2026),Costly without symbolic on carbon-tax support,0.15035149750850296,TRUE,0.150351497508495,TRUE,1850,3300
-Tallent et al. (2026),Pure symbolic on carbon-tax support,1.3406487876444024,TRUE,1.3406487876444013,TRUE,100,3300
-Tallent et al. (2026),Symbolic without costly on carbon-tax support,1.1576967037949668,TRUE,1.157696703794961,TRUE,150,3300
