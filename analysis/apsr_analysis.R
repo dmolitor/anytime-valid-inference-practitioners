@@ -1,5 +1,7 @@
 suppressPackageStartupMessages({
+  library(future.apply)
   library(here)
+  library(progressr)
   library(readr)
 })
 
@@ -110,14 +112,25 @@ analysis_scripts <- c(
 
 suppressWarnings(suppressMessages({
 
-  for (script in analysis_scripts) {
-    cat("Running", script, "\n")
-    source(
-      here("analysis", "apsr", script),
-      local = new.env(parent = globalenv()),
-      echo = FALSE
+  plan(multisession)
+
+  with_progress({
+    pb <- progressor(along = analysis_scripts)
+    future_lapply(
+      analysis_scripts,
+      function(script) {
+        source(
+          here("analysis", "apsr", script),
+          local = new.env(parent = globalenv()),
+          echo = FALSE
+        )
+        pb()
+      },
+      future.seed = TRUE
     )
-  }
+  })
+
+  plan(sequential)
 
 }))
 
