@@ -8,7 +8,7 @@ suppressPackageStartupMessages({
 
 # Use "observed" for each study's reported threshold, or set a common alpha
 # such as 0.1, 0.05, 0.01, or 0.001.
-alpha_level <- "0.01"
+alpha_level <- "observed"
 
 paths <- list.files(here("tables", "apsr"), pattern = "[.]csv$")
 

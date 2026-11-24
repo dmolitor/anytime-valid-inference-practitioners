@@ -225,17 +225,19 @@ plot.avresults <- function(x, ...) {
   stat_sig_df <- x |>
     dplyr::mutate(
       first_stat_sig = ifelse(
-        any(stat_sig),
-        min(n[stat_sig]),
+        any(stat_sig, na.rm = TRUE),
+        min(n[stat_sig %in% TRUE]),
         NA
       ),
+      full_n = max(n),
       detection_hjust = ifelse(
         first_stat_sig >= 0.6 * max(n),
         1.1,
         -0.1
       )
     ) |>
-    dplyr::ungroup()
+    dplyr::ungroup() |>
+    dplyr::filter(is.finite(conf.low), is.finite(conf.high))
   # Merge on true estimates (if provided)
   if (!is.null(y)) stat_sig_df <- stat_sig_df |> dplyr::left_join(y, by = by)
   
@@ -280,7 +282,10 @@ plot.avresults <- function(x, ...) {
       ggplot2::aes(
         x = first_stat_sig,
         y = Inf,
-        label = paste0("Detected at N = ", first_stat_sig),
+        label = paste0(
+          "Detected at N = ", first_stat_sig, " / ", full_n,
+          " (", round(100 * first_stat_sig / full_n), "%)"
+        ),
         hjust = detection_hjust
       ),
       vjust = 3,
@@ -353,6 +358,7 @@ analyze_spec <- function(
       paste0("fixed_rejected_", label),
       paste0("av_rejected_", label),
       paste0("first_rejection_n_", label),
+      paste0("first_rejection_estimate_", label),
       paste0("sample_saved_", label)
     )
   ), use.names = FALSE)
@@ -462,6 +468,7 @@ analyze_spec <- function(
       av_collector[[collector_key]],
       av |>
         dplyr::mutate(
+          index = as.character(index),
           study = .env$study,
           finding = dplyr::recode(
             term,
@@ -496,6 +503,10 @@ analyze_spec <- function(
     label <- counterfactual_alpha_labels[[i]]
     rejected_name <- paste0("av_rejected_", label)
     first_rejection_name <- paste0("first_rejection_n_", label)
+    first_rejection_estimate_name <- paste0(
+      "first_rejection_estimate_",
+      label
+    )
     sample_saved_name <- paste0("sample_saved_", label)
     counterfactual_summary <- av |>
       dplyr::group_by(term) |>
@@ -510,6 +521,20 @@ analyze_spec <- function(
           min(n[.decision_p_value < counterfactual_alpha], na.rm = TRUE)
         } else {
           NA_integer_
+        },
+        !!first_rejection_estimate_name := if (
+          any(.decision_p_value < counterfactual_alpha, na.rm = TRUE)
+        ) {
+          estimate[
+            which(
+              n == min(
+                n[.decision_p_value < counterfactual_alpha],
+                na.rm = TRUE
+              )
+            )[[1]]
+          ]
+        } else {
+          NA_real_
         },
         !!sample_saved_name := if (
           any(.decision_p_value < counterfactual_alpha, na.rm = TRUE)

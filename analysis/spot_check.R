@@ -9,7 +9,7 @@ suppressPackageStartupMessages({
 
 # Parameters -------------------------------------------------------------------------
 
-spot_check_alpha <- 0.05
+spot_check_alpha <- 0.05003203
 n_spot_checks <- 50
 sample_savings_threshold <- 0.70
 set.seed(580139)
@@ -67,12 +67,11 @@ study_savings <- findings |>
     by = "script"
   ) |>
   relocate(n_total_findings, .after = study) |>
-  arrange(desc(mean_sample_saved))
+  arrange(desc(max_sample_saved))
 
-# Randomly sample studies above the sample-savings threshold.
+# Sample studies above the sample-savings threshold.
 sampled_studies <- study_savings |>
-  filter(mean_sample_saved >= sample_savings_threshold) |>
-  slice_sample(n = n_spot_checks)
+  filter(mean_sample_saved >= sample_savings_threshold)
 
 # Re-run and plot a complete study ----------------------------------------------------
 
@@ -126,12 +125,22 @@ spot_check_study <- function(
   attr(results, "cluster") <- NULL
   attr(results, "alpha") <- spot_check_alpha
 
+  facet_ncol <- if (n_distinct(results$finding) <= 3) 1 else 2
+  facet_label_width <- 30
+
   study_plot <- plot(results) +
+    facet_wrap(
+      ~finding,
+      ncol = facet_ncol,
+      scales = "free_x",
+      labeller = label_wrap_gen(width = facet_label_width)
+    ) +
     geom_hline(yintercept = 0, linetype = "dotted") +
     labs(
       title = study,
       x = "Sequential sample size"
-    )
+    ) +
+    theme(strip.text = element_text(lineheight = 0.9))
 
   print(study_plot)
   invisible(study_plot)
@@ -140,7 +149,7 @@ spot_check_study <- function(
 # Spot check 01 ----------------------------------------------------------------------
 
 sampled_studies[1, ] |> glimpse()
-spot_check_study(1)
+spot_check_study(1, plot_findings = "significant")
 
 # Spot check 02 ----------------------------------------------------------------------
 
@@ -155,7 +164,7 @@ spot_check_study(3, "significant")
 # Spot check 04 ----------------------------------------------------------------------
 
 sampled_studies[4, ] |> glimpse()
-spot_check_study(4)
+spot_check_study(4, "significant")
 
 # Spot check 05 ----------------------------------------------------------------------
 
@@ -195,8 +204,8 @@ spot_check_study(11, "significant")
 # Spot check 12 ----------------------------------------------------------------------
 
 # Takes too long; not worth running
-# sampled_studies[12, ] |> glimpse()
-# spot_check_study(12, "significant")
+sampled_studies[12, ] |> glimpse()
+spot_check_study(12, "significant")
 
 # Spot check 13 ----------------------------------------------------------------------
 
@@ -210,6 +219,7 @@ spot_check_study(14, "significant")
 
 # Spot check 15 ----------------------------------------------------------------------
 
+# Kind of interesting: demonstrates danger of early stopping
 sampled_studies[15, ] |> glimpse()
 spot_check_study(15, "significant")
 
@@ -225,6 +235,7 @@ spot_check_study(17, "significant")
 
 # Spot check 18 ----------------------------------------------------------------------
 
+# Again, demonstrates challenge with minimal evidence
 sampled_studies[18, ] |> glimpse()
 spot_check_study(18, "significant")
 
