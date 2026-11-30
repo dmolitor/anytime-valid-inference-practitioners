@@ -1,6 +1,5 @@
 suppressPackageStartupMessages({
   library(ggbeeswarm)
-  library(ggridges)
   library(dplyr)
   library(here)
   library(ggplot2)

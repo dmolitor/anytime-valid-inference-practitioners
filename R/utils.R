@@ -53,6 +53,7 @@ av_reanalysis_group <- function(
       std.error = Inf,
       statistic = NA_real_,
       p.value = 1,
+      e.value = NA_real_,
       conf.low = -Inf,
       conf.high = Inf,
       n = index,
@@ -85,9 +86,21 @@ av_reanalysis_group <- function(
             )
           }
 
+          av_info <- getFromNamespace("av_vcov", "avlm")(av_model)
+          av_t <- av_info$coefficients / sqrt(diag(av_info$vcov))
+          av_e_values <- exp(
+            getFromNamespace("log_G_t", "avlm")(
+              t2 = av_t^2,
+              nu = av_info$nu,
+              n = av_info$n,
+              g = g_optimal
+            )
+          )
+
           av_estimate <- av_model |>
             broom::tidy(conf.int = TRUE, conf.level = 1 - cs_alpha) |>
             dplyr::mutate(
+              "e.value" = unname(av_e_values[term]),
               "n" = index,
               "stat_sig" = dplyr::case_when(
                 alternative == "two.sided" ~ conf.low > 0 | conf.high < 0,
@@ -410,6 +423,7 @@ analyze_spec <- function(
     dplyr::filter(term %in% terms) |>
     dplyr::mutate(
       finding = dplyr::recode(term, !!!stats::setNames(finding_labels, terms)),
+      fixed_raw_p_value = p.value,
       fixed_p_value = dplyr::case_when(
         alternative == "two.sided" ~ p.value,
         alternative == "less" & estimate < 0 ~ p.value / 2,
@@ -424,6 +438,7 @@ analyze_spec <- function(
       finding,
       fixed_estimate = estimate,
       fixed_std_error = std.error,
+      fixed_raw_p_value,
       fixed_p_value,
       fixed_conf_low = conf.low,
       fixed_conf_high = conf.high,
@@ -483,6 +498,9 @@ analyze_spec <- function(
     dplyr::group_by(term) |>
     dplyr::summarize(
       av_final_estimate = estimate[which.max(n)],
+      av_final_p_value = p.value[which.max(n)],
+      av_final_decision_p_value = .decision_p_value[which.max(n)],
+      av_final_e_value = e.value[which.max(n)],
       av_min_p_value = if (any(is.finite(.decision_p_value))) {
         min(.decision_p_value[is.finite(.decision_p_value)])
       } else {
@@ -556,17 +574,26 @@ analyze_spec <- function(
 
   av_summary |>
     dplyr::left_join(fixed, by = "term", relationship = "one-to-one") |>
-    dplyr::mutate(study = .env$study, .before = 1) |>
+    dplyr::mutate(
+      study = .env$study,
+      alternative = .env$alternative,
+      .before = 1
+    ) |>
     dplyr::select(
       study,
       finding,
+      alternative,
       fixed_estimate,
       fixed_std_error,
+      fixed_raw_p_value,
       fixed_p_value,
       fixed_conf_low,
       fixed_conf_high,
       fixed_rejected,
       av_final_estimate,
+      av_final_p_value,
+      av_final_decision_p_value,
+      av_final_e_value,
       av_min_p_value,
       av_rejected,
       first_rejection_n,
