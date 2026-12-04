@@ -1,2 +1,5 @@
-*
-!clean.R
+# Scan clean.R but ignore the authors' ancillary replication programs, which
+# require packages outside this project's cleaning and reanalysis pipeline.
+Compliance analyses .Online Appendix B
+India data
+US data

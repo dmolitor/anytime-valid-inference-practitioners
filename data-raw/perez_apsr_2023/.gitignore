@@ -1,0 +1,5 @@
+*
+!.gitignore
+!.renvignore
+!README.md
+!clean.R

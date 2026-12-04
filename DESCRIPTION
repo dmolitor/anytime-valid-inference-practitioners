@@ -13,6 +13,10 @@ Imports:
     avlm,
     broom,
     dplyr,
-    ggplot2
+    fixest,
+    ggplot2,
+    sandwich
+Suggests:
+    readxl
 LazyData: true
 Config/roxygen2/version: 8.1.1

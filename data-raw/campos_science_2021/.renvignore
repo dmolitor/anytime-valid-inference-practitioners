@@ -1,2 +1,1 @@
-*
-!clean.R
+# Scan clean.R; non-code raw files do not affect dependency discovery.
