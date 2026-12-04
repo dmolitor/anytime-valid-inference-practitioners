@@ -1,5 +1,9 @@
 *
 !.gitignore
-!guess_reanalysis.png
-!guess_reanalysis_permuted.png
-!campos_reanalysis.png
+!correction_gap.png
+!estimate_stability.png
+!findings_recovered_sample_size.png
+!pvalue_conditional_reject_curve.png
+!rejection_matrix.png
+!sample_savings.png
+!type1_error_sim.png

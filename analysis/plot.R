@@ -704,97 +704,6 @@ rejection_threshold_df <- findings_df |>
   arrange(study, finding)
 
 rejection_threshold_heatmap_df <- rejection_threshold_df |>
-  count(
-    fixed_rejection_threshold,
-    av_rejection_threshold,
-    name = "n_findings",
-    .drop = FALSE
-  ) |>
-  mutate(
-    pct_findings = n_findings / sum(n_findings),
-    .by = fixed_rejection_threshold
-  )
-
-# Plot it
-
-gradient <- colour_ramp(
-  c("#fb5607", "#3a86ff")
-)
-
-rejection_threshold_heatmap <- (
-  ggplot(
-    rejection_threshold_heatmap_df,
-    aes(
-      y = av_rejection_threshold,
-      x = fixed_rejection_threshold,
-      fill = pct_findings
-    )
-  ) +
-  geom_tile(
-    color = "white",
-    linewidth = 0.5
-  ) +
-  geom_richtext(
-    aes(
-      label = paste0(
-        label_percent(
-          accuracy = 1
-        )(pct_findings),
-        "<br><span style='font-size:8pt'>(N = ",
-        n_findings,
-        ")</span>"
-      )
-    ),
-    color = "white",
-    fill = NA,
-    label.color = NA,
-    size = 4,
-    lineheight = 0.9
-  ) +
-  scale_fill_gradient2(
-    low = "#3a86ff",
-    mid = gradient(0.5),
-    high = "#fb5607",
-    midpoint = 0.4,
-    labels = label_percent()
-  ) +
-  scale_x_discrete(
-    drop = FALSE,
-    labels = \(x) {
-      x <- sub("0+$", "", x)
-      sub("[.]$", "", x)
-    }
-  ) +
-  scale_y_discrete(
-    drop = FALSE,
-    labels = \(x) {
-      x <- sub("0+$", "", x)
-      sub("[.]$", "", x)
-    }
-  ) +
-  coord_equal() +
-  theme_minimal() +
-  theme(
-    panel.grid = element_blank(),
-    legend.position = "none"
-  ) +
-  labs(
-    y = expression(paste("Anytime-valid rejection threshold (", alpha, ")")),
-    x = expression(paste("Fixed-sample rejection threshold (", alpha, ")"))
-  )
-)
-
-ggsave(
-  here("figures", "rejection_matrix.png"),
-  plot = rejection_threshold_heatmap,
-  width = 4,
-  height = 4,
-  dpi = 500
-)
-
-# Alternate rejection matrix plot
-
-rejection_threshold_heatmap_df_alt <- rejection_threshold_df |>
   mutate(
     av_0.001 = case_when(av_rejection_threshold == "0.001" ~ TRUE, TRUE ~ FALSE),
     av_0.01 = case_when(av_rejection_threshold %in% c("0.001", "0.010") ~ TRUE, TRUE ~ FALSE),
@@ -847,9 +756,15 @@ rejection_threshold_heatmap_df_alt <- rejection_threshold_df |>
     )
   )
 
-rejection_threshold_heatmap_alt <- (
+# Plot it!
+
+gradient <- colour_ramp(
+  c("#fb5607", "#3a86ff")
+)
+
+rejection_threshold_heatmap <- (
   ggplot(
-    rejection_threshold_heatmap_df_alt |>
+    rejection_threshold_heatmap_df |>
       filter(
         !is.na(pct_findings),
         av_rejection_threshold != "> 0.1"
@@ -915,65 +830,94 @@ rejection_threshold_heatmap_alt <- (
 )
 
 ggsave(
-  here("figures", "rejection_matrix_alt.png"),
-  plot = rejection_threshold_heatmap_alt,
+  here("figures", "rejection_matrix.png"),
+  plot = rejection_threshold_heatmap,
   width = 4,
   height = 4,
   dpi = 500
 )
 
-# # Alternate plot 1
+# Alternate rejection matrix plot
 
-# alpha_labeller <- as_labeller(
-#   \(x) paste0('"Significance level: " * alpha == ', x),
-#   default = label_parsed
-# )
+# rejection_threshold_heatmap_df_alt <- rejection_threshold_df |>
+#   count(
+#     fixed_rejection_threshold,
+#     av_rejection_threshold,
+#     name = "n_findings",
+#     .drop = FALSE
+#   ) |>
+#   mutate(
+#     pct_findings = n_findings / sum(n_findings),
+#     .by = fixed_rejection_threshold
+#   )
 
-# sample_savings_alt_plot <- (
+# rejection_threshold_heatmap_alt <- (
 #   ggplot(
-#     sample_savings_plot_df,
+#     rejection_threshold_heatmap_df_alt,
 #     aes(
-#       x = sample_saved,
-#       color = factor(target_alpha)
+#       y = av_rejection_threshold,
+#       x = fixed_rejection_threshold,
+#       fill = pct_findings
 #     )
 #   ) +
-#   geom_histogram(
-#     aes(y = after_stat(density)),
-#     color = "#595959",
-#     fill = "#595959",
-#     bins = 10
+#   geom_tile(
+#     color = "white",
+#     linewidth = 0.5
 #   ) +
-#   geom_density(
-#     linewidth = 1,
-#     alpha = 0
+#   geom_richtext(
+#     aes(
+#       label = paste0(
+#         label_percent(
+#           accuracy = 1
+#         )(pct_findings),
+#         "<br><span style='font-size:8pt'>(N = ",
+#         n_findings,
+#         ")</span>"
+#       )
+#     ),
+#     color = "white",
+#     fill = NA,
+#     label.color = NA,
+#     size = 4,
+#     lineheight = 0.9
 #   ) +
-#   geom_point(
-#     aes(y = rnorm(nrow(sample_savings_plot_df), -0.2, 0.03)),
-#     alpha = 0.1
+#   scale_fill_gradient2(
+#     low = "#3a86ff",
+#     mid = gradient(0.5),
+#     high = "#fb5607",
+#     midpoint = 0.4,
+#     labels = label_percent()
 #   ) +
-#   geom_boxplot(
-#     aes(y = -0.2),
-#     size = 0.6,
-#     width = 0.3,
-#     alpha = 0.1
+#   scale_x_discrete(
+#     drop = FALSE,
+#     labels = \(x) {
+#       x <- sub("0+$", "", x)
+#       sub("[.]$", "", x)
+#     }
 #   ) +
-#   facet_wrap(
-#     ~ target_alpha,
-#     ncol = 1,
-#     labeller = alpha_labeller
+#   scale_y_discrete(
+#     drop = FALSE,
+#     labels = \(x) {
+#       x <- sub("0+$", "", x)
+#       sub("[.]$", "", x)
+#     }
 #   ) +
-#   scale_x_continuous(labels = label_percent()) +
-#   scale_color_manual(
-#     values = c("#3a86ff", "#8338ec", "#fb5607", "#ffbe0b")
-#   ) +
+#   coord_equal() +
 #   theme_minimal() +
-#   theme(panel.grid.minor.y = element_blank(), legend.position = "none") +
-#   labs(x = "Sample saved", y = "Density")
+#   theme(
+#     panel.grid = element_blank(),
+#     legend.position = "none"
+#   ) +
+#   labs(
+#     y = expression(paste("Anytime-valid rejection threshold (", alpha, ")")),
+#     x = expression(paste("Fixed-sample rejection threshold (", alpha, ")"))
+#   )
 # )
+
 # ggsave(
-#   here::here("figures", "sample_savings_alt.png"),
-#   plot = sample_savings_alt_plot,
+#   here("figures", "rejection_matrix_alt.png"),
+#   plot = rejection_threshold_heatmap_alt,
 #   width = 4,
-#   height = 8,
+#   height = 4,
 #   dpi = 500
 # )
