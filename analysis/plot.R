@@ -142,7 +142,8 @@ conditional_reject_df <- rejection_df_long |>
 
 conditional_rejection_plot <- (
   ggplot(
-    conditional_reject_df,
+    conditional_reject_df |>
+      filter(p_value >= 0.00097),
     aes(x = p_value, y = pct_rejected_conditional)
   ) +
   geom_line(group = 1) +
@@ -201,6 +202,7 @@ conditional_rejection_plot <- (
   ) +
   #######
   scale_x_continuous(
+    breaks = c(0.001, 0.01, 0.05, 0.1),
     transform = transform_log10(),
     labels = label_number(drop0trailing = TRUE)
   ) +
@@ -212,12 +214,11 @@ conditional_rejection_plot <- (
   theme_minimal() +
   theme(
     legend.position = "bottom",
-    axis.title.y = element_markdown(),
     panel.grid.minor.x = element_blank()
   ) +
   labs(
     x = expression(paste("Significance level (", alpha, "); log scale")),
-    y = "**Pr(** AV rejects **|** Fixed-N rejects **)**"
+    y = "Fixed-sample findings recovered"
   )
 )
 
@@ -330,7 +331,7 @@ recovery_curve_plot <- (
     size = 2.5
   ) +
   labs(
-    x = "Fraction of full sample observed (%)",
+    x = "Fraction of full sample observed",
     y = "Fraction of findings identified",
     color = expression(alpha),
     group = ""
@@ -420,7 +421,7 @@ sample_savings_plot <- (
   theme_minimal() +
   theme(legend.position = "none") +
   labs(
-    x = "Sample savings (%)",
+    x = "Sample savings",
     y = expression(paste("Significance level (", alpha, ")"))
   )
 )
@@ -434,6 +435,8 @@ ggsave(
 )
 
 ## At common significance levels, calculate estimate stability at detection -------- ##
+
+estimate_stability_alphas <- c(0.001, 0.01, 0.05, 0.1)
 
 estimate_stability_df <- findings_df |>
   select(
@@ -462,13 +465,14 @@ estimate_stability_df <- findings_df |>
     by = "alpha",
     relationship = "many-to-one"
   ) |>
+  filter(target_alpha %in% estimate_stability_alphas) |>
   filter(fixed_rejected, !is.na(first_rejection_n)) |>
   transmute(
     study,
     finding,
     target_alpha = factor(
       target_alpha,
-      levels = target_alphas
+      levels = estimate_stability_alphas
     ),
     full_n,
     first_rejection_n,
@@ -483,31 +487,84 @@ estimate_stability_df <- findings_df |>
   ) |>
   arrange(study, finding)
 
+# Construct mirrored histograms centered on each significance level
+estimate_stability_breaks <- seq(-4, 4, by = 0.25)
+
+estimate_stability_histogram_df <- estimate_stability_df |>
+  filter(between(standardized_change, -4, 4)) |>
+  mutate(
+    bin = cut(
+      standardized_change,
+      breaks = estimate_stability_breaks,
+      include.lowest = TRUE
+    ),
+    bin_index = as.integer(bin)
+  ) |>
+  count(target_alpha, bin_index, name = "bin_count") |>
+  complete(
+    target_alpha,
+    bin_index = seq_len(length(estimate_stability_breaks) - 1),
+    fill = list(bin_count = 0)
+  ) |>
+  mutate(
+    xmin = estimate_stability_breaks[bin_index],
+    xmax = estimate_stability_breaks[bin_index + 1],
+    y = as.numeric(target_alpha),
+    half_height = 0.42 * bin_count / max(bin_count),
+    ymin = y - half_height,
+    ymax = y + half_height,
+    .by = target_alpha
+  )
+
 # Plot it
 estimate_stability_plot <- (
   ggplot(
     estimate_stability_df,
     aes(
       x = standardized_change,
-      y = factor(target_alpha),
+      y = as.numeric(target_alpha),
+      group = target_alpha,
       color = factor(target_alpha),
       fill = factor(target_alpha)
     )
   ) +
   geom_vline(xintercept = 0, linetype = "dotted") +
-  geom_beeswarm(
-    alpha = 0.1,
-    method = "center",
-    orientation = "y",
-    cex = 0.2
+  geom_rect(
+    data = estimate_stability_histogram_df,
+    aes(
+      xmin = xmin,
+      xmax = xmax,
+      ymin = ymin,
+      ymax = ymax,
+      fill = factor(target_alpha)
+    ),
+    inherit.aes = FALSE,
+    color = "white",
+    linewidth = 0.2,
+    alpha = 0.35
   ) +
-  geom_boxplot(size = 0.5, alpha = 0.3, outlier.shape = NA) +
+  geom_boxplot(
+    width = 0.4,
+    size = 0.6,
+    alpha = 0.2,
+    outlier.shape = NA,
+    orientation = "y"
+  ) +
   coord_cartesian(xlim = c(-4, 4)) +
   scale_x_continuous(breaks = -4:4) +
+  scale_y_continuous(
+    breaks = seq_along(estimate_stability_alphas),
+    labels = as.character(estimate_stability_alphas),
+    limits = c(0.55, length(estimate_stability_alphas) + 0.45),
+    expand = expansion(mult = 0)
+  ) +
   scale_color_manual(values = c("#3a86ff", "#8338ec", "#fb5607", "#ffbe0b")) +
   scale_fill_manual(values = c("#3a86ff", "#8338ec", "#fb5607", "#ffbe0b")) +
   theme_minimal() +
-  theme(legend.position = "none") +
+  theme(
+    legend.position = "none",
+    panel.grid.minor = element_blank()
+  ) +
   labs(
     x = "Change in point estimate (in SEs)",
     y = expression(paste("Significance level (", alpha, ")"))
@@ -579,6 +636,10 @@ ggsave(
 # )
 
 ## Compare fixed-sample and anytime-valid evidence categories ---------------------- ##
+## NOTE: Every finding is lumped into the minimum significance threshold it
+## satisfies. E.g. the 0.05 column is the set of fixed-N findings that are _NOT_
+## significant at the 0.01 level, but _ARE_ significant at the 0.05 level. So
+## basically, each column indicates a marginal decrease in evidentiary level.
 
 av_rejection_threshold_df <- rejection_df_long |>
   filter(method == "av_rejected") |>
@@ -632,8 +693,11 @@ rejection_threshold_df <- findings_df |>
     av_rejection_threshold = factor(
       av_rejection_threshold,
       levels = c(
-        "> 0.1",
-        rev(format(target_alphas, scientific = FALSE, trim = TRUE))
+        "0.001",
+        "0.010",
+        "0.050",
+        "0.100",
+        "> 0.1"
       )
     )
   ) |>
@@ -653,9 +717,9 @@ rejection_threshold_heatmap_df <- rejection_threshold_df |>
 
 # Plot it
 
-gradient_mid <- colour_ramp(
+gradient <- colour_ramp(
   c("#fb5607", "#3a86ff")
-)(0.5)
+)
 
 rejection_threshold_heatmap <- (
   ggplot(
@@ -670,20 +734,28 @@ rejection_threshold_heatmap <- (
     color = "white",
     linewidth = 0.5
   ) +
-  geom_text(
+  geom_richtext(
     aes(
-      label = label_percent(
-        accuracy = 1
-      )(pct_findings)
+      label = paste0(
+        label_percent(
+          accuracy = 1
+        )(pct_findings),
+        "<br><span style='font-size:8pt'>(N = ",
+        n_findings,
+        ")</span>"
+      )
     ),
     color = "white",
-    size = 4
+    fill = NA,
+    label.color = NA,
+    size = 4,
+    lineheight = 0.9
   ) +
   scale_fill_gradient2(
-    low = "#fb5607",
-    mid = gradient_mid,
-    high = "#3a86ff",
-    midpoint = 0.35,
+    low = "#3a86ff",
+    mid = gradient(0.5),
+    high = "#fb5607",
+    midpoint = 0.4,
     labels = label_percent()
   ) +
   scale_x_discrete(
@@ -715,6 +787,136 @@ rejection_threshold_heatmap <- (
 ggsave(
   here("figures", "rejection_matrix.png"),
   plot = rejection_threshold_heatmap,
+  width = 4,
+  height = 4,
+  dpi = 500
+)
+
+# Alternate rejection matrix plot
+
+rejection_threshold_heatmap_df_alt <- rejection_threshold_df |>
+  mutate(
+    av_0.001 = case_when(av_rejection_threshold == "0.001" ~ TRUE, TRUE ~ FALSE),
+    av_0.01 = case_when(av_rejection_threshold %in% c("0.001", "0.010") ~ TRUE, TRUE ~ FALSE),
+    av_0.05 = case_when(av_rejection_threshold %in% c("0.001", "0.010", "0.050") ~ TRUE, TRUE ~ FALSE),
+    av_0.1 = case_when(av_rejection_threshold %in% c("0.001", "0.010", "0.050", "0.100") ~ TRUE, TRUE ~ FALSE),
+    `av_> 0.1` = TRUE,
+    fixed_0.001 = case_when(fixed_rejection_threshold == "0.001" ~ TRUE, TRUE ~ FALSE),
+    fixed_0.01 = case_when(fixed_rejection_threshold %in% c("0.001", "0.01") ~ TRUE, TRUE ~ FALSE),
+    fixed_0.05 = case_when(fixed_rejection_threshold %in% c("0.001", "0.01", "0.05") ~ TRUE, TRUE ~ FALSE),
+    fixed_0.1 = case_when(fixed_rejection_threshold %in% c("0.001", "0.01", "0.05", "0.1") ~ TRUE, TRUE ~ FALSE),
+  ) |>
+  pivot_longer(
+    cols = fixed_0.001:fixed_0.1,
+    names_to = c("method_fixed", "level_fixed"),
+    names_pattern = "(.*)_(.*)",
+    values_to = "rejected_fixed"
+  ) |>
+  pivot_longer(
+    cols = av_0.001:`av_> 0.1`,
+    names_to = c("method_av", "level_av"),
+    names_pattern = "(.*)_(.*)",
+    values_to = "rejected_av"
+  ) |>
+  mutate(rejected = rejected_fixed & rejected_av) |>
+  summarize(
+    pct_findings = sum(rejected)/sum(rejected_fixed),
+    n_findings = sum(rejected),
+    total = n(),
+    .by = c(level_fixed, level_av)
+  ) |>
+  mutate(
+    fixed_rejection_threshold = factor(
+      level_fixed,
+      levels = c("0.001", "0.01", "0.05", "0.1")
+    ),
+    av_rejection_threshold = factor(
+      level_av,
+      levels = c("0.001", "0.01", "0.05", "0.1", "> 0.1")
+    ),
+    level_fixed = NULL,
+    level_av = NULL,
+    # Make the heatmap an upper triangle matrix. Delete for full matrix
+    pct_findings = case_when(
+      as.integer(av_rejection_threshold) < as.integer(fixed_rejection_threshold) ~ NA,
+      TRUE ~ pct_findings
+    ),
+    n_findings = case_when(
+      as.integer(av_rejection_threshold) < as.integer(fixed_rejection_threshold) ~ NA,
+      TRUE ~ n_findings
+    )
+  )
+
+rejection_threshold_heatmap_alt <- (
+  ggplot(
+    rejection_threshold_heatmap_df_alt |>
+      filter(
+        !is.na(pct_findings),
+        av_rejection_threshold != "> 0.1"
+      ),
+    aes(
+      y = av_rejection_threshold,
+      x = fixed_rejection_threshold,
+      fill = pct_findings
+    )
+  ) +
+  geom_tile(
+    color = "white",
+    linewidth = 0.5
+  ) +
+  geom_richtext(
+    aes(
+      label = paste0(
+        label_percent(
+          accuracy = 1
+        )(pct_findings),
+        "<br><span style='font-size:8pt'>(N = ",
+        n_findings,
+        ")</span>"
+      )
+    ),
+    color = "white",
+    fill = NA,
+    label.color = NA,
+    size = 4,
+    lineheight = 0.9
+  ) +
+  scale_fill_gradient2(
+    low = "#3a86ff",
+    mid = gradient(0.5),
+    high = "#fb5607",
+    midpoint = 0.8,
+    labels = label_percent()
+  ) +
+  scale_x_discrete(
+    drop = FALSE,
+    labels = \(x) {
+      x <- sub("0+$", "", x)
+      sub("[.]$", "", x)
+    }
+  ) +
+  scale_y_discrete(
+    drop = TRUE,
+    labels = \(x) {
+      x <- sub("0+$", "", x)
+      sub("[.]$", "", x)
+    }
+  ) +
+  coord_equal() +
+  theme_minimal() +
+  theme(
+    panel.grid = element_blank(),
+    legend.position = "none"
+  ) +
+  labs(
+    y = expression(paste("Anytime-valid rejection threshold (", alpha, ")")),
+    x = expression(paste("Fixed-sample rejection threshold (", alpha, ")"))
+  )
+)
+
+ggsave(
+  here("figures", "rejection_matrix_alt.png"),
+  plot = rejection_threshold_heatmap_alt,
   width = 4,
   height = 4,
   dpi = 500
