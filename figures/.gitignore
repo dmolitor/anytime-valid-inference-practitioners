@@ -1,5 +1,6 @@
 *
 !.gitignore
+!bagdanov_example.png
 !correction_gap.png
 !estimate_stability.png
 !findings_recovered_sample_size.png
