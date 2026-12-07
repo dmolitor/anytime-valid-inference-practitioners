@@ -2,10 +2,29 @@ suppressPackageStartupMessages({
   library(devtools)
   library(dplyr)
   library(ggplot2)
+  library(here)
+  library(readr)
   suppressMessages({ load_all() })
 })
 
 set.seed(577541)
+
+# Print the regression output for the three treatment GSIs ----------------------------
+
+bagdanov_regression <- read_csv(
+  here("tables", "apsr", "bagdanov.csv"),
+  show_col_types = FALSE
+)
+
+cat("Bagdanov (2026) regression results:\n")
+print(
+  bagdanov_regression |>
+    select(finding, fixed_estimate, fixed_std_error, fixed_p_value) |>
+    arrange(desc(fixed_estimate)) |>
+    rename_with(.fn = \(x) gsub("fixed_", "", x))
+)
+
+# Figure 2 ----------------------------------------------------------------------------
 
 # Reproduce the three conjoint estimates from Figure 4 and Supplementary Table 3.
 bagdanov_terms <- c(
