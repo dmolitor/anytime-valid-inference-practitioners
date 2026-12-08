@@ -1,1 +1,3 @@
-Minimal CCES experiment extract from the official Karpowitz et al. (2024) replication archive, Harvard Dataverse DOI 10.7910/DVN/Z0IGLS.
+# Karpowitz et al. (APSR, 2024)
+
+Replication archive: <https://doi.org/10.7910/DVN/Z0IGLS>. Place all files from the archive here, then run `clean.R`.

@@ -1,1 +1,3 @@
-Minimal analytic extract from the official Grewal (2024) replication archive, Harvard Dataverse DOI 10.7910/DVN/OIJ5ZD.
+# Grewal (APSR, 2024)
+
+Replication archive: <https://doi.org/10.7910/DVN/OIJ5ZD>. Place all files from the archive here, then run `clean.R`.

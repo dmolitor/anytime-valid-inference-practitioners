@@ -12,7 +12,12 @@ blankshain <- read_tsv(
   transmute(
     respondent_id = ResponseId,
     event = factor(Event),
-    actor = factor(Actor),
+    actor = factor(case_when(
+      Actor == 2 ~ 1L,
+      Actor == 3 ~ 2L,
+      Actor == 1 ~ 3L,
+      Actor == 4 ~ 4L
+    )),
     intervention = factor(Intervention),
     armed = factor(Armed),
     approval = AppLevel,

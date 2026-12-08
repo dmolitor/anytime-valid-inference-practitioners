@@ -10,6 +10,7 @@ groenendyk <- read_csv(
   mutate(location_duplicates = n() - 1L) |>
   ungroup() |>
   filter(location_duplicates < 8) |>
+  mutate(participation_response = coalesce(control, contentious, respect)) |>
   transmute(
     respondent_id = ResponseId,
     conflict_avoidant = as.numeric(CA == 2),
@@ -21,7 +22,11 @@ groenendyk <- read_csv(
       ),
       levels = c("Control", "Contentious", "Respect")
     ),
-    participated = as.numeric(coalesce(control, contentious, respect) == 1)
+    participated = case_when(
+      participation_response == 1 ~ 1,
+      participation_response %in% 2:5 ~ 0,
+      TRUE ~ NA_real_
+    )
   )
 
 usethis::use_data(groenendyk, overwrite = TRUE)

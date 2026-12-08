@@ -14,10 +14,13 @@ counterfactual_alphas <- 10^seq(
   length.out = 400
 )
 
-# REVIEW TARGET: Figure 4 and Appendix Tables B10--B13. Replicate every
-# study-specific support effect plotted for Studies 1, 2, 4, and 5, separately
-# for text/video and full/attentive samples. The plotted pooled markers are
-# precision-weighted meta-estimates rather than coefficients from an individual
+# REVIEW TARGET: Figure 4 and Appendix Tables B10--B13. Appendix B is in
+# `LD-appendix-SM.pdf` in the Harvard Dataverse replication archive (https://dataverse.harvard.edu/api/access/datafile/7532550);
+# it is not included in the shorter supporting-material file on the APSR website.
+# Replicate every study-specific support effect plotted for Studies 1, 2, 4,
+# and 5, separately for text/video and full/attentive samples. The plotted
+# pooled markers are precision-weighted meta-estimates rather than coefficients
+# from an individual
 # experimental regression, so they are not defined as findings here.
 #
 # REVIEW TARGET: Table 2 and Appendix Table B16. Replicate every reported

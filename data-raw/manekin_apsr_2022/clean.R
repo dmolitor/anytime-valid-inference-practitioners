@@ -80,9 +80,9 @@ clean_wave2 <- function(data, country) {
     )
 }
 
-manekin_study2 <- bind_rows(
+manekin2 <- bind_rows(
   clean_wave2(us_survey_wave2, "United States"),
   clean_wave2(isr_survey_wave2, "Israel")
 )
 
-use_data(manekin_study2, overwrite = TRUE)
+use_data(manekin2, overwrite = TRUE)

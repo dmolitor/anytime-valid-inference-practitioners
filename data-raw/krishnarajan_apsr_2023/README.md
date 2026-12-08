@@ -1,3 +1,5 @@
-# Krishnarajan (2023)
+# Krishnarajan (APSR, 2023)
 
-Minimal public replication input retained from Harvard Dataverse archive WGPHFT. The cleaning script creates the analysis-ready package dataset used by the corresponding reanalysis script.
+Replication archive: <https://doi.org/10.7910/DVN/WGPHFT>. Place all files from the archive here, then run `clean.R`.
+
+The cleaning script creates the analysis-ready package dataset used by the corresponding reanalysis script.

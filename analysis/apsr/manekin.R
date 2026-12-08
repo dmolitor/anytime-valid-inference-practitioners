@@ -75,8 +75,8 @@ study2_outcome_labels <- c(
   police_action = "Police action required"
 )
 
-manekin_study2_findings <- bind_rows(lapply(
-  split(manekin_study2, manekin_study2$country),
+manekin2_findings <- bind_rows(lapply(
+  split(manekin2, manekin2$country),
   function(data_country) {
     data_country <- droplevels(data_country)
     identity_terms <- if (first(data_country$country) == "United States") {
@@ -129,7 +129,7 @@ manekin_study2_findings <- bind_rows(lapply(
 
 manekin_findings <- bind_rows(
   manekin_study1_findings,
-  manekin_study2_findings
+  manekin2_findings
 )
 
 write_csv(

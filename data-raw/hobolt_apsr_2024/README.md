@@ -1,3 +1,5 @@
-# Hobolt, Lawall, and Tilley (2024)
+# Hobolt, Lawall, and Tilley (APSR, 2024)
 
-Minimal public replication input retained from Harvard Dataverse archive BM2A1Q. The cleaning script creates the analysis-ready package dataset used by the corresponding reanalysis script.
+Replication archive: <https://doi.org/10.7910/DVN/BM2A1Q>. Place all files from the archive here, then run `clean.R`.
+
+The cleaning script creates the analysis-ready package dataset used by the corresponding reanalysis script.

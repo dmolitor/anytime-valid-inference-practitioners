@@ -15,11 +15,14 @@ counterfactual_alphas <- 10^seq(
 )
 alarian_eval_n <- 50
 
-# REVIEW TARGET: treatment-condition means in Figures 2 and 3, separately for
-# the Florida and U.S. studies. The 95% intervals imply two-sided alpha = .05.
+# REVIEW TARGET: every treatment effect underlying Figure 2. Verify the pooled,
+# Florida, and U.S. estimates against the unadjusted specifications in columns
+# 1--4 of Supplemental Tables D.1, D.2, and D.3, respectively. Following the
+# authors' code, even these unadjusted models use the covariate-complete sample
+# and HC2 standard errors. The 95% intervals imply two-sided alpha = .05.
 alarian_outcomes <- c(
-  own_local_elections = "Own local elections",
   us_local_elections = "U.S. local elections",
+  own_local_elections = "Own local elections",
   ballot_access = "Ballot access",
   requested_information = "Requested information"
 )
@@ -28,7 +31,11 @@ alarian_findings <- bind_rows(lapply(
   \(study_name) bind_rows(lapply(
     names(alarian_outcomes),
     \(outcome) analyze_spec(
-      filter(alarian, study == study_name),
+      filter(
+        alarian,
+        study == study_name,
+        complete_covariates
+      ),
       reformulate("treatment", outcome),
       c("treatmentCopartisan", "treatmentCounterpartisan"),
       paste(
@@ -36,6 +43,7 @@ alarian_findings <- bind_rows(lapply(
         c("copartisan", "counterpartisan"), sep = ": "
       ),
       "Alarian and Zonszein (2025)",
+      vcov_estimator = "HC2",
       alpha = 0.05,
       counterfactual_alphas = counterfactual_alphas,
       eval_n = alarian_eval_n

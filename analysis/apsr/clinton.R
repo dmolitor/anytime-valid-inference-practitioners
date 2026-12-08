@@ -15,20 +15,28 @@ counterfactual_alphas <- 10^seq(
   length.out = 400
 )
 
-# REVIEW TARGET: Figure 7 and Appendix Table A11. The
-# six pooled conjoint attribute coefficients are estimated separately for
-# Democratic, Republican, and other respondents, clustering by respondent.
-# Reported 95% CIs imply two-sided alpha = 0.05.
+# REVIEW TARGET: Figure 7 and Appendix Table A11. Inspect all six treatment
+# coefficients in columns 1-3 (Republican, Democrat, and Other). The authors'
+# Table A11 export labels the final three model terms differently from Figure 7:
+# ce_inpersonearly is printed as "All Mail Default," ce_earlymail as "Mail by
+# Choice," and ce_allmail as "In Person Early." We retain those published table
+# labels here so the findings match Table A11 exactly. Standard errors are
+# clustered by respondent and the reported tests are two-sided at alpha = 0.05.
 clinton_alpha <- 0.05
 clinton_eval_n <- 100
+clinton_parties <- c("Republican", "Democrat", "Other")
 clinton_terms <- c(
   "democratic_state", "republican_state", "photo_id", "in_person_early",
   "early_mail", "all_mail"
 )
 clinton_labels <- c(
-  "Democratic state", "Republican state", "Photo ID",
-  "In-person early voting", "Early voting by mail", "All-mail voting"
+  "Democratic State", "Republican State", "Treat: Photo ID",
+  "Treat: All Mail Default", "Treat: Mail by Choice", "Treat: In Person Early"
 )
+clinton_finding_order <- unlist(map(
+  clinton_parties,
+  \(party_name) paste(party_name, clinton_labels, sep = ": ")
+))
 
 clinton_findings <- map_dfr(
   levels(clinton$party),
@@ -43,6 +51,7 @@ clinton_findings <- map_dfr(
     counterfactual_alphas = counterfactual_alphas,
     eval_n = clinton_eval_n
   )
-)
+) |>
+  arrange(match(finding, clinton_finding_order))
 
 write_csv(clinton_findings, here("tables", "apsr", "clinton.csv"))

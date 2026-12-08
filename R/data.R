@@ -152,10 +152,11 @@
 
 #' Smoke-and-mirrors public experiment
 #'
-#' Minimal respondent-level data for the three rhetorical treatments and the
-#' certainty, outrage, and punishment outcomes in Morse et al. (2026).
+#' Minimal respondent-level data for Appendix Tables A5-A6 of Morse et al.
+#' (2026), including the expanded rhetorical treatment, certainty, outrage,
+#' principal-components punishment index, regime type, and compliance history.
 #'
-#' @format A data frame with 2,936 rows and 5 variables.
+#' @format A data frame with 5,573 rows and 7 variables.
 #' @source Morse et al. (2026), *American Political Science Review*.
 #'   \doi{10.7910/DVN/NXB0W0}
 "morse"
@@ -307,7 +308,8 @@
 #' Political-survey selection experiment
 #'
 #' Minimal Study 3 respondent-level data for the survey-participation models in
-#' Groenendyk et al. (2025).
+#' Groenendyk et al. (2025), treating "None of the Above" responses as
+#' nonparticipation.
 #' @format A data frame with 594 rows and 4 variables.
 #' @source Groenendyk et al. (2025), *American Political Science Review*.
 #'   \doi{10.7910/DVN/EMAJMQ}
@@ -388,9 +390,9 @@
 
 #' Noncitizen voting-rights experiments
 #'
-#' Minimal Florida and U.S. study data for Figures 2--3 in Alarian and Zonszein
-#' (2025).
-#' @format A data frame with 7,948 rows and 7 variables.
+#' Minimal pooled and study-specific data for Figure 2 and Supplemental Tables
+#' D.1--D.3 in Alarian and Zonszein (2025).
+#' @format A data frame with 15,896 rows and 8 variables.
 #' @source Alarian and Zonszein (2025), *American Political Science Review*.
 #'   \doi{10.7910/DVN/9PWJ3Y}
 "alarian"
@@ -805,7 +807,7 @@
 #' protester identity, protest goal, commitment-to-nonviolence assignments, and
 #' three outcomes.
 #' @source Manekin and Mitts (2022), *American Political Science Review*. \doi{10.1017/S0003055421000940}
-"manekin_study2"
+"manekin2"
 
 #' Judicial noncompliance survey experiments
 #'
@@ -1141,3 +1143,55 @@
 #' @source Mutz and Lee (2020), *American Political Science Review*.
 #' \doi{10.1017/S0003055420000623}
 "mutz"
+
+#' Consumer-finance disclosure experiments
+#'
+#' Respondent-level data for the five experimental treatment effects in Table
+#' 2 of SoRelle (2023).
+#'
+#' @format Two data frames. `sorelle` contains respondent
+#' identifiers, narrow and expansive disclosure indicators, and intended CFPB
+#' and lender contact. `sorelle2` contains respondent identifiers,
+#' the expansive-visualization treatment, and the market-minus-government blame
+#' gap.
+#' @source SoRelle (2023), *American Political Science Review*.
+#' \doi{10.1017/S0003055422001071}
+"sorelle"
+
+#' @rdname sorelle
+"sorelle2"
+
+#' Local-news infrastructure-investment experiment
+#'
+#' Complete-case respondent data for the treatment-effect estimates displayed
+#' in Figure 1 of Mullin and Hansen (2023).
+#'
+#' @format A data frame containing respondent identifiers, infrastructure-
+#' investment support, randomized news coverage, electoral competition,
+#' ambition, partisanship, education, population, and county status.
+#' @source Mullin and Hansen (2023), *American Political Science Review*.
+#' \doi{10.1017/S0003055422001083}
+"mullin"
+
+#' Online-versus-offline political-context experiment
+#'
+#' Long-form respondent data for Study 5 and Appendix Table E1 of Bor and
+#' Petersen (2022).
+#'
+#' @format A data frame containing respondent identifiers, randomized online
+#' and public context indicators, message, and offensiveness,
+#' inappropriateness, and rarity ratings.
+#' @source Bor and Petersen (2022), *American Political Science Review*.
+#' \doi{10.1017/S0003055421000885}
+"bor"
+
+#' Candidate competence and democracy conjoint experiment
+#'
+#' Candidate-profile data for Figure 1 and Appendix Table A2 of Frederiksen
+#' (2022).
+#'
+#' @format A data frame containing respondent identifiers, country, candidate
+#' support, randomized undemocratic behavior, and randomized competence.
+#' @source Frederiksen (2022), *American Political Science Review*.
+#' \doi{10.1017/S0003055422000119}
+"frederiksen"

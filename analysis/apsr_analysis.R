@@ -11,103 +11,107 @@ suppressPackageStartupMessages({
 # No directory creation is performed; the repository directories must exist.
 
 analysis_scripts <- c(
-  "clayton.R",           # ✅ verified - GPT
-  "martin.R",            # ✅ verified - GPT
-  "morse.R",             # ✅ verified - GPT
-  "kruks_wisner.R",      # ✅ verified - GPT
-  "bagdanov.R",          # ✅ verified - GPT
-  "durso.R",             # ✅ verified - GPT
-  "tomz.R",              # ✅ verified - GPT
-  "heinze.R",            # ✅ verified - GPT
-  "tallent.R",           # ✅ verified - GPT
-  "ahuja.R",             # ✅ verified - GPT
-  "blattman.R",          # ✅ verified - GPT
-  "clinton.R",           # ✅ verified - GPT
-  "joseph.R",            # ✅ verified - GPT
-  "mayne.R",             # ✅ verified - GPT
-  "groenendyk.R",        # ✅ verified - GPT
-  "schiff.R",            # ✅ verified - GPT
-  "anoll.R",             # ✅ verified - GPT
-  "caverley.R",          # ✅ verified - GPT
-  "blankshain.R",        # ✅ verified - GPT
-  "heinzel.R",           # ✅ verified - GPT
-  "jung.R",              # ✅ verified - GPT
-  "rathbun.R",           # ✅ verified - GPT
-  "alarian.R",           # ✅ verified - GPT
-  "velez.R",             # ✅ verified
-  "badrinathan.R",       # ✅ verified
-  "bonilla.R",           # ✅ verified
-  "peisakhin.R",         # ✅ verified
-  "daur.R",              # ✅ verified
-  "goldberg.R",          # ✅ verified
-  "eady.R",              # ✅ verified
-  "debruin.R",           # ✅ verified
-  "perez.R",             # ✅ verified
-  "haim.R",              # ✅ verified
-  "lobo.R",              # ✅ verified
-  "barcelo.R",           # ✅ verified
-  "zarate.R",            # ✅ verified
-  "kao.R",               # ✅ verified
-  "boittin.R",           # ✅ verified
-  "noh.R",               # ✅ verified
-  "bush.R",              # ✅ verified
-  "cooperman.R",         # ✅ verified
-  "turnbull_dugarte.R",  # ✅ verified
-  "hobolt.R",            # ✅ verified
-  "tyler.R",             # ✅ verified
-  "smith.R",             # ✅ verified
-  "haas.R",              # ✅ verified
-  "lee.R",               # ✅ verified
-  "kreft.R",             # ✅ verified
-  "grewal.R",            # ✅ verified
-  "mazumder.R",          # ✅ verified
-  "buckley.R",           # ✅ verified
-  "masterson.R",         # ✅ verified
-  "jimenez.R",           # ✅ verified
-  "karpowitz.R",         # ✅ verified
-  "ferree.R",            # ✅ verified
-  "perez_2023.R",        # ✅ verified
-  "hansen.R",            # ✅ verified
-  "krishnarajan.R",      # ✅ verified
-  "malesky.R",           # ✅ verified
-  "goldfien.R",          # ✅ verified
-  "rivera_burgos.R",     # ✅ verified
-  "findor.R",            # ✅ verified
-  "thorson.R",           # ✅ verified
-  "nicholson.R",         # ✅ verified
-  "touchton.R",          # ✅ verified
-  "sheffer.R",           # ✅ verified
-  "clayton_2023.R",      # ✅ verified
-  "manekin.R",           # ✅ verified
-  "carlin.R",            # ✅ verified
-  "madsen.R",            # ✅ verified
-  "lee_2022.R",          # ✅ verified
-  "hager.R",             # ✅ verified
-  "blair.R",             # ✅ verified
-  "raffler.R",           # ✅ verified
-  "boggild.R",           # ✅ verified
-  "dinesen.R",           # ✅ verified
-  "bansak.R",            # ✅ verified
-  "peterson.R",          # ✅ verified
-  "williamson.R",        # ✅ verified
-  "quek.R",              # ✅ verified
-  "collins.R",           # ✅ verified
-  "gaikwad.R",           # ✅ verified
-  "pereira.R",           # ✅ verified
+  "ahuja.R",             # ✅ verified
+  "alarian.R",           # ✅ verified
+  "anoll.R",             # ✅ verified
   "badrinathan_2021.R",  # ✅ verified
+  "badrinathan.R",       # ✅ verified
+  "bagdanov.R",          # ✅ verified
   "bakker.R",            # ✅ verified
-  "ryan.R",              # ✅ verified
-  "simas.R",             # ✅ verified
-  "graham.R",            # ✅ verified
-  "kalla.R",             # ✅ verified
-  "thal.R",              # ✅ verified
-  "karim.R",             # ✅ verified
-  "peyton.R",            # ✅ verified
-  "siegel.R",            # ✅ verified
-  "tomz_2020.R",         # ✅ verified
+  "bansak.R",            # ✅ verified
+  "barcelo.R",           # ✅ verified
+  "blair.R",             # ✅ verified
+  "blankshain.R",        # ✅ verified
+  "blattman.R",          # ✅ verified
+  "boggild.R",           # ✅ verified
+  "boittin.R",           # ✅ verified
   "bonilla_2020.R",      # ✅ verified
+  "bonilla.R",           # ✅ verified
+  "bor.R",               # ✅ verified
+  "buckley.R",           # ✅ verified
+  "bush.R",              # ✅ verified
+  "carlin.R",            # ✅ verified
+  "caverley.R",          # ✅ verified
+  "clayton_2023.R",      # ✅ verified
+  "clayton.R",           # ✅ verified
+  "clinton.R",           # ✅ verified
+  "collins.R",           # ✅ verified
+  "cooperman.R",         # ✅ verified
+  "daur.R",              # ✅ verified
+  "debruin.R",           # ✅ verified
+  "dinesen.R",           # ✅ verified
+  "durso.R",             # ✅ verified
+  "eady.R",              # ✅ verified
+  "ferree.R",            # ✅ verified
+  "findor.R",            # ✅ verified
+  "frederiksen.R",       # ✅ verified
+  "gaikwad.R",           # ✅ verified
+  "goldberg.R",          # ✅ verified
+  "goldfien.R",          # ✅ verified
+  "graham.R",            # ✅ verified
+  "grewal.R",            # ✅ verified
+  "groenendyk.R",        # ✅ verified
+  "haas.R",              # ✅ verified
+  "hager.R",             # ✅ verified
+  "haim.R",              # ✅ verified
+  "hansen.R",            # ✅ verified
   "haselswerdt.R",       # ✅ verified
-  "mutz.R"               # ✅ verified
+  "heinze.R",            # ✅ verified
+  "heinzel.R",           # ✅ verified
+  "hobolt.R",            # ✅ verified
+  "jimenez.R",           # ✅ verified
+  "joseph.R",            # ✅ verified
+  "jung.R",              # ✅ verified
+  "kalla.R",             # ✅ verified
+  "kao.R",               # ✅ verified
+  "karim.R",             # ✅ verified
+  "karpowitz.R",         # ✅ verified
+  "kreft.R",             # ✅ verified
+  "krishnarajan.R",      # ✅ verified
+  "kruks_wisner.R",      # ✅ verified
+  "lee_2022.R",          # ✅ verified
+  "lee.R",               # ✅ verified
+  "lobo.R",              # ✅ verified
+  "madsen.R",            # ✅ verified
+  "malesky.R",           # ✅ verified
+  "manekin.R",           # ✅ verified
+  "martin.R",            # ✅ verified
+  "masterson.R",         # ✅ verified
+  "mayne.R",             # ✅ verified
+  "mazumder.R",          # ✅ verified
+  "morse.R",             # ✅ verified
+  "mullin.R",            # ✅ verified
+  "mutz.R",              # ✅ verified
+  "nicholson.R",         # ✅ verified
+  "noh.R",               # ✅ verified
+  "peisakhin.R",         # ✅ verified
+  "pereira.R",           # ✅ verified
+  "perez_2023.R",        # ✅ verified
+  "perez.R",             # ✅ verified
+  "peterson.R",          # ✅ verified
+  "peyton.R",            # ✅ verified
+  "quek.R",              # ✅ verified
+  "raffler.R",           # ✅ verified
+  "rathbun.R",           # ✅ verified
+  "rivera_burgos.R",     # ✅ verified
+  "ryan.R",              # ✅ verified
+  "schiff.R",            # ✅ verified
+  "sheffer.R",           # ✅ verified
+  "siegel.R",            # ✅ verified
+  "simas.R",             # ✅ verified
+  "smith.R",             # ✅ verified
+  "sorelle.R",           # ✅ verified
+  "tallent.R",           # ✅ verified
+  "thal.R",              # ✅ verified
+  "thorson.R",           # ✅ verified
+  "tomz_2020.R",         # ✅ verified
+  "tomz.R",              # ✅ verified
+  "touchton.R",          # ✅ verified
+  "turnbull_dugarte.R",  # ✅ verified
+  "tyler.R",             # ✅ verified
+  "velez.R",             # ✅ verified
+  "williamson.R",        # ✅ verified
+  "zarate.R"             # ✅ verified
 )
 
 suppressWarnings(suppressMessages({

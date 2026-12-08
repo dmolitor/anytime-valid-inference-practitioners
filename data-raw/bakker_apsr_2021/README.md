@@ -1,3 +1,5 @@
-# Bakker, Lelkes, and Malka (2021)
+# Bakker, Lelkes, and Malka (APSR, 2021)
 
-Minimal public inputs from Harvard Dataverse archive WZI945. The cleaning script reproduces the two experiments underlying main-text Figures 5 and 6.
+Replication archive: <https://doi.org/10.7910/DVN/WZI945>. Place all files from the archive here, then run `clean.R`.
+
+The cleaning script reproduces the two experiments underlying main-text Figures 5 and 6.

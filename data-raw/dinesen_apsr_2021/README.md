@@ -1,3 +1,5 @@
-# Dinesen, Dahl, and Schiøler (2021)
+# Dinesen, Dahl, and Schiøler (APSR, 2021)
 
-Minimal public inputs from Harvard Dataverse archive GKVNDS. The cleaning script retains the randomized-email data used in main-text Tables 1 and 2.
+Replication archive: <https://doi.org/10.7910/DVN/GKVNDS>. Place all files from the archive here, then run `clean.R`.
+
+The cleaning script retains the randomized-email data used in main-text Tables 1 and 2.

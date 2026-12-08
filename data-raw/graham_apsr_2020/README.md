@@ -1,3 +1,5 @@
-# Graham and Svolik (2020)
+# Graham and Svolik (APSR, 2020)
 
-Minimal public input from Harvard Dataverse archive EEARKA. The cleaning script retains the experimental candidate-choice data needed for the headline average penalty for an undemocratic platform.
+Replication archive: <https://doi.org/10.7910/DVN/EEARKA>. Place all files from the archive here, then run `clean.R`.
+
+The cleaning script retains the experimental candidate-choice data needed for the headline average penalty for an undemocratic platform.

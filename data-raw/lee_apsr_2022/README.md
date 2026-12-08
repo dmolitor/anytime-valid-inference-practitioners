@@ -1,3 +1,5 @@
-# Lee (2022)
+# Lee (APSR, 2022)
 
-Minimal public input from Harvard Dataverse archive S2SNOT. The cleaning script retains the expert-information treatment and the six primary Figure 2 outcomes.
+Replication archive: <https://doi.org/10.7910/DVN/S2SNOT>. Place all files from the archive here, then run `clean.R`.
+
+The cleaning script retains the expert-information treatment and the six primary Figure 2 outcomes.

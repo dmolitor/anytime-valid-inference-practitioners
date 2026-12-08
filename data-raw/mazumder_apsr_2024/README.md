@@ -1,1 +1,3 @@
-Minimal analytic extract from the official Mazumder and Yan (2024) replication archive, Harvard Dataverse DOI 10.7910/DVN/LOBC53.
+# Mazumder and Yan (APSR, 2024)
+
+Replication archive: <https://doi.org/10.7910/DVN/LOBC53>. Place all files from the archive here, then run `clean.R`.

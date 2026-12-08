@@ -1,3 +1,5 @@
-# Clayton, O'Brien, and Piscopo (2023)
+# Clayton, O'Brien, and Piscopo (APSR, 2023)
 
-Minimal public replication input retained from Harvard Dataverse archive H2JL7A. The cleaning script creates the analysis-ready package dataset used by the corresponding reanalysis script.
+Replication archive: <https://doi.org/10.7910/DVN/H2JL7A>. Place all files from the archive here, then run `clean.R`.
+
+The cleaning script creates the analysis-ready package dataset used by the corresponding reanalysis script.

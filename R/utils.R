@@ -10,6 +10,7 @@ av_reanalysis_group <- function(
   alpha = 0.05,
   alternative = c("two.sided", "less", "greater"),
   burn_in = NULL,
+  g_n = NULL,
   eval_n = 5
 ) {
   alternative <- match.arg(alternative)
@@ -32,7 +33,7 @@ av_reanalysis_group <- function(
 
   # Determine the optimal tuning parameter g _AHEAD_ of analysis
   g_args <- list(
-    n = last(eval_seq),
+    n = if (is.null(g_n)) last(eval_seq) else g_n,
     number_of_coefficients = ncol(stats::model.matrix(formula, data)),
     alpha = cs_alpha
   )
@@ -159,6 +160,7 @@ av_reanalyze <- function(
   alpha = 0.05,
   alternative = c("two.sided", "less", "greater"),
   burn_in = NULL,
+  g_n = NULL,
   eval_n = 5
 ) {
   alternative <- match.arg(alternative)
@@ -176,6 +178,7 @@ av_reanalyze <- function(
       alpha = alpha,
       alternative = alternative,
       burn_in = burn_in,
+      g_n = g_n,
       eval_n = eval_n
     )
   } else {
@@ -195,6 +198,7 @@ av_reanalyze <- function(
           alpha = alpha,
           alternative = alternative,
           burn_in = burn_in,
+          g_n = g_n,
           eval_n = eval_n
         )
         group_results <- dplyr::mutate(group_results, {{group}} := g)
@@ -357,6 +361,7 @@ analyze_spec <- function(
   counterfactual_alphas = NULL,
   alternative = "two.sided",
   burn_in = NULL,
+  g_n = NULL,
   eval_n = 100
 ) {
   counterfactual_alphas <- unique(counterfactual_alphas)
@@ -461,6 +466,7 @@ analyze_spec <- function(
     alpha = alpha,
     alternative = alternative,
     burn_in = burn_in,
+    g_n = g_n,
     eval_n = eval_n
   )
 

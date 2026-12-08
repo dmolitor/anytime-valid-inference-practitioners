@@ -1,1 +1,3 @@
-Minimal survey extract from the official Jiménez and Vargas Nuñez (2024) replication archive, Harvard Dataverse DOI 10.7910/DVN/UXB857.
+# Jiménez and Vargas Nuñez (APSR, 2024)
+
+Replication archive: <https://doi.org/10.7910/DVN/UXB857>. Place all files from the archive here, then run `clean.R`.

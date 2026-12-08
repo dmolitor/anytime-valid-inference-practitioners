@@ -1,3 +1,5 @@
-# Williamson et al. (2021)
+# Williamson et al. (APSR, 2021)
 
-Minimal public input from Harvard Dataverse archive 5UEEU2. The cleaning script retains the pooled randomized family-history treatment and two primary immigration outcomes.
+Replication archive: <https://doi.org/10.7910/DVN/5UEEU2>. Place all files from the archive here, then run `clean.R`.
+
+The cleaning script retains the pooled randomized family-history treatment and two primary immigration outcomes.

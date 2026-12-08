@@ -16,6 +16,7 @@ groenendyk
 }
 \description{
 Minimal Study 3 respondent-level data for the survey-participation models in
-Groenendyk et al. (2025).
+Groenendyk et al. (2025), treating "None of the Above" responses as
+nonparticipation.
 }
 \keyword{datasets}

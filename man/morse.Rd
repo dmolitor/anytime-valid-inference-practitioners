@@ -5,7 +5,7 @@
 \alias{morse}
 \title{Smoke-and-mirrors public experiment}
 \format{
-A data frame with 2,936 rows and 5 variables.
+A data frame with 5,573 rows and 7 variables.
 }
 \source{
 Morse et al. (2026), \emph{American Political Science Review}.
@@ -15,7 +15,8 @@ Morse et al. (2026), \emph{American Political Science Review}.
 morse
 }
 \description{
-Minimal respondent-level data for the three rhetorical treatments and the
-certainty, outrage, and punishment outcomes in Morse et al. (2026).
+Minimal respondent-level data for Appendix Tables A5-A6 of Morse et al.
+(2026), including the expanded rhetorical treatment, certainty, outrage,
+principal-components punishment index, regime type, and compliance history.
 }
 \keyword{datasets}

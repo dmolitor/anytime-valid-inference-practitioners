@@ -5,7 +5,7 @@
 \alias{alarian}
 \title{Noncitizen voting-rights experiments}
 \format{
-A data frame with 7,948 rows and 7 variables.
+A data frame with 15,896 rows and 8 variables.
 }
 \source{
 Alarian and Zonszein (2025), \emph{American Political Science Review}.
@@ -15,7 +15,7 @@ Alarian and Zonszein (2025), \emph{American Political Science Review}.
 alarian
 }
 \description{
-Minimal Florida and U.S. study data for Figures 2--3 in Alarian and Zonszein
-(2025).
+Minimal pooled and study-specific data for Figure 2 and Supplemental Tables
+D.1--D.3 in Alarian and Zonszein (2025).
 }
 \keyword{datasets}
