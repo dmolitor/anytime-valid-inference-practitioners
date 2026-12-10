@@ -175,60 +175,60 @@ holm_correction_gap_plot <- (
   ) +
   geom_step() +
   theme_minimal() +
-  # Common rejection thresholds: alpha = (0.001, 0.01, 0.05, 0.1) ###
+  # # Common rejection thresholds: alpha = (0.001, 0.01, 0.05, 0.1) ###
   geom_vline(xintercept = 0.1, linetype = "dotted") +
-  geom_text(
-    aes(
-      x = 0.11,
-      y = Inf,
-      label = "+",
-      hjust = -0.1
-    ),
-    vjust = 6.8,
-    size = 3.2,
-    na.rm = TRUE,
-    color = "black"
-  ) +
+  # geom_text(
+  #   aes(
+  #     x = 0.11,
+  #     y = Inf,
+  #     label = "+",
+  #     hjust = -0.1
+  #   ),
+  #   vjust = 6.8,
+  #   size = 3.2,
+  #   na.rm = TRUE,
+  #   color = "black"
+  # ) +
   geom_vline(xintercept = 0.05, linetype = "dotted") +
-  geom_text(
-    aes(
-      x = 0.055,
-      y = Inf,
-      label = "*",
-      hjust = -0.1
-    ),
-    vjust = 5,
-    size = 5,
-    na.rm = TRUE,
-    color = "black"
-  ) +
+  # geom_text(
+  #   aes(
+  #     x = 0.055,
+  #     y = Inf,
+  #     label = "*",
+  #     hjust = -0.1
+  #   ),
+  #   vjust = 5,
+  #   size = 5,
+  #   na.rm = TRUE,
+  #   color = "black"
+  # ) +
   geom_vline(xintercept = 0.01, linetype = "dotted") +
-  geom_text(
-    aes(
-      x = 0.011,
-      y = Inf,
-      label = "**",
-      hjust = -0.1
-    ),
-    vjust = 5,
-    size = 5,
-    na.rm = TRUE,
-    color = "black"
-  ) +
+  # geom_text(
+  #   aes(
+  #     x = 0.011,
+  #     y = Inf,
+  #     label = "**",
+  #     hjust = -0.1
+  #   ),
+  #   vjust = 5,
+  #   size = 5,
+  #   na.rm = TRUE,
+  #   color = "black"
+  # ) +
   geom_vline(xintercept = 0.001, linetype = "dotted") +
-  geom_text(
-    aes(
-      x = 0.0011,
-      y = Inf,
-      label = "***",
-      hjust = -0.1
-    ),
-    vjust = 5,
-    size = 5,
-    na.rm = TRUE,
-    color = "black"
-  ) +
-  #######
+  # geom_text(
+  #   aes(
+  #     x = 0.0011,
+  #     y = Inf,
+  #     label = "***",
+  #     hjust = -0.1
+  #   ),
+  #   vjust = 5,
+  #   size = 5,
+  #   na.rm = TRUE,
+  #   color = "black"
+  # ) +
+  # #######
   geom_curve(
     data = holm_annotation_df |>
       filter(target_alpha != 0.1),
@@ -417,60 +417,60 @@ bh_correction_gap_plot <- (
   ) +
   geom_step() +
   theme_minimal() +
-  # Common rejection thresholds: alpha = (0.001, 0.01, 0.05, 0.1) ###
+  # # Common rejection thresholds: alpha = (0.001, 0.01, 0.05, 0.1) ###
   geom_vline(xintercept = 0.1, linetype = "dotted") +
-  geom_text(
-    aes(
-      x = 0.11,
-      y = Inf,
-      label = "+",
-      hjust = -0.1
-    ),
-    vjust = 6.8,
-    size = 3.2,
-    na.rm = TRUE,
-    color = "black"
-  ) +
+  # geom_text(
+  #   aes(
+  #     x = 0.11,
+  #     y = Inf,
+  #     label = "+",
+  #     hjust = -0.1
+  #   ),
+  #   vjust = 6.8,
+  #   size = 3.2,
+  #   na.rm = TRUE,
+  #   color = "black"
+  # ) +
   geom_vline(xintercept = 0.05, linetype = "dotted") +
-  geom_text(
-    aes(
-      x = 0.055,
-      y = Inf,
-      label = "*",
-      hjust = -0.1
-    ),
-    vjust = 5,
-    size = 5,
-    na.rm = TRUE,
-    color = "black"
-  ) +
+  # geom_text(
+  #   aes(
+  #     x = 0.055,
+  #     y = Inf,
+  #     label = "*",
+  #     hjust = -0.1
+  #   ),
+  #   vjust = 5,
+  #   size = 5,
+  #   na.rm = TRUE,
+  #   color = "black"
+  # ) +
   geom_vline(xintercept = 0.01, linetype = "dotted") +
-  geom_text(
-    aes(
-      x = 0.011,
-      y = Inf,
-      label = "**",
-      hjust = -0.1
-    ),
-    vjust = 5,
-    size = 5,
-    na.rm = TRUE,
-    color = "black"
-  ) +
+  # geom_text(
+  #   aes(
+  #     x = 0.011,
+  #     y = Inf,
+  #     label = "**",
+  #     hjust = -0.1
+  #   ),
+  #   vjust = 5,
+  #   size = 5,
+  #   na.rm = TRUE,
+  #   color = "black"
+  # ) +
   geom_vline(xintercept = 0.001, linetype = "dotted") +
-  geom_text(
-    aes(
-      x = 0.0011,
-      y = Inf,
-      label = "***",
-      hjust = -0.1
-    ),
-    vjust = 5,
-    size = 5,
-    na.rm = TRUE,
-    color = "black"
-  ) +
-  #######
+  # geom_text(
+  #   aes(
+  #     x = 0.0011,
+  #     y = Inf,
+  #     label = "***",
+  #     hjust = -0.1
+  #   ),
+  #   vjust = 5,
+  #   size = 5,
+  #   na.rm = TRUE,
+  #   color = "black"
+  # ) +
+  # #######
   geom_curve(
     data = bh_annotation_df |>
       filter(target_alpha != 0.1),

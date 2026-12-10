@@ -323,7 +323,7 @@ recovery_curve_plot <- (
     y = 0.3,
     label = paste(
       "50% of fixed-sample findings recovered",
-      "with only 1/2 of the full sample size",
+      "with only half of the full sample size",
       sep = "\n"
     ),
     hjust = 0,
@@ -331,8 +331,8 @@ recovery_curve_plot <- (
     size = 2.5
   ) +
   labs(
-    x = "Fraction of full sample observed",
-    y = "Fraction of findings identified",
+    x = "Percent of full sample observed",
+    y = "Percent of findings recovered",
     color = expression(alpha),
     group = ""
   ) +
@@ -824,8 +824,8 @@ rejection_threshold_heatmap <- (
     legend.position = "none"
   ) +
   labs(
-    y = expression(paste("Anytime-valid rejection threshold (", alpha, ")")),
-    x = expression(paste("Fixed-sample rejection threshold (", alpha, ")"))
+    y = expression(paste("Anytime-valid significance level (", alpha, ")")),
+    x = expression(paste("Fixed-sample significance level (", alpha, ")"))
   )
 )
 
