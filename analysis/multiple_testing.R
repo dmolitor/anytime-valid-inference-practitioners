@@ -2,6 +2,7 @@ suppressPackageStartupMessages({
   library(devtools)
   library(dplyr)
   library(ggplot2)
+  library(here)
   library(patchwork)
   library(readr)
   library(scales)
@@ -306,15 +307,15 @@ holm_correction_gap_plot <- (
   )
 )
 
-# suppressWarnings({
-#   ggsave(
-#     here("figures", "holm_correction_gap.png"),
-#     plot = holm_correction_gap_plot,
-#     width = 5,
-#     height = 3,
-#     dpi = 500
-#   )
-# })
+suppressWarnings({
+  ggsave(
+    here("figures", "holm_correction_gap.png"),
+    plot = holm_correction_gap_plot,
+    width = 5,
+    height = 3,
+    dpi = 500
+  )
+})
 
 ## Adjust and plot with BY/e-BH ---------------------------------------------------- ##
 
@@ -548,15 +549,15 @@ bh_correction_gap_plot <- (
   )
 )
 
-# suppressWarnings({
-#   ggsave(
-#     here("figures", "bh_correction_gap.png"),
-#     plot = bh_correction_gap_plot,
-#     width = 5,
-#     height = 3,
-#     dpi = 500
-#   )
-# })
+suppressWarnings({
+  ggsave(
+    here("figures", "bh_correction_gap.png"),
+    plot = bh_correction_gap_plot,
+    width = 5,
+    height = 3,
+    dpi = 500
+  )
+})
 
 ## Combine the Holm and BH correction plots ---------------------------------------- ##
 
@@ -588,3 +589,28 @@ suppressWarnings({
     dpi = 500
   )
 })
+
+## Summarize gains from e-value corrections --------------------------------------- ##
+
+correction_gain_table <- bind_rows(
+  holm_annotation_df |>
+    transmute(
+      comparison = "e-Holm vs. Holm",
+      significance_level = target_alpha,
+      pp_gain = advantage
+    ),
+  bh_annotation_df |>
+    transmute(
+      comparison = "e-BH vs. BY",
+      significance_level = target_alpha,
+      pp_gain = advantage
+    )
+) |>
+  mutate(
+    significance_level = factor(significance_level, levels = annotation_alphas),
+    pp_gain = paste0(label_number(accuracy = 1)(100 * pp_gain), " pp")
+  ) |>
+  pivot_wider(
+    names_from = significance_level,
+    values_from = pp_gain
+  )
