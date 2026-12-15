@@ -6,7 +6,7 @@ library(progressr)
 library(scales)
 library(tidyr)
 
-set.seed(631439)
+set.seed(714625)
 
 # Generate data from a DGP with a specified true probability
 dgp <- function(p = 0.5, n = 1000) {
@@ -16,7 +16,7 @@ dgp <- function(p = 0.5, n = 1000) {
 
 # Function to sequentially test the alternative against the null
 # Does it both correctly (anytime-valid) and incorrectly (conventional)
-sequential_test <- function(p = 0.5, n = 1000) {
+sequential_test <- function(p = 0.5, n = 1000, burn_in = 1) {
   
   # Generate data and construct likelihood ratios and e-process
   data <- tibble(y = dgp(p = p, n = n)) |>
@@ -45,8 +45,8 @@ sequential_test <- function(p = 0.5, n = 1000) {
   # Sequentially test for rejection of the null
   data <- data |>
     mutate(
-      "av" = e_process >= 1 / 0.05,
-      "conventional" = lr >= exp(qchisq(0.95, df = 1)/2)
+      "av" = i >= burn_in & e_process >= 1 / 0.05,
+      "conventional" = i >= burn_in & lr >= exp(qchisq(0.95, df = 1)/2)
     ) |>
     pivot_longer(
       cols = c("av", "conventional"),
@@ -60,11 +60,11 @@ sequential_test <- function(p = 0.5, n = 1000) {
 }
 
 # Monte carlo estimate of power for a fixed probability
-power <- function(p = 0.5, mc = 1000, n = 1000) {
+power <- function(p = 0.5, mc = 1000, n = 1000, burn_in = 1) {
   mc_results <- lapply(
     1:mc,
     function(i) {
-      result <- sequential_test(p = p, n = n)
+      result <- sequential_test(p = p, n = n, burn_in = burn_in)
       # Did either method reject the null?
       result_summary <- bind_rows(
         result |>
@@ -167,6 +167,7 @@ type1_error_plot <- (
     y = "Cumulative Type I error rate",
     color = "Reject null if\nlikelihood ratio"
   ) +
+  # scale_x_continuous(trans = log10_trans()) +
   scale_y_continuous(labels = label_percent(), breaks = c(0, 0.2, 0.4, 0.6)) +
   scale_fill_manual(
     values = c("av" = "#3a86ff", "conventional" = "#fb5607")
