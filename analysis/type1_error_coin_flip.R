@@ -228,7 +228,7 @@ power_df_plot <- power_df |>
   )
 power_plot <- (
   ggplot(
-    power_df_plot,
+    power_df_plot |> filter(p < 0.5),
     aes(
       x = p,
       y = power,
@@ -241,6 +241,31 @@ power_plot <- (
   ) +
   geom_line() +
   geom_ribbon(alpha = 0.2, color = NA) +
+  geom_line(
+    data = power_df_plot |> filter(p > 0.5),
+    mapping = aes(
+      x = p,
+      y = power,
+      color = method,
+      group = method
+    ),
+    inherit.aes = FALSE
+  ) +
+  geom_ribbon(
+    data = power_df_plot |> filter(p > 0.5),
+    mapping = aes(
+      x = p,
+      y = power,
+      ymin = power_lower,
+      ymax = power_upper,
+      color = method,
+      fill = method,
+      group = method
+    ),
+    alpha = 0.2,
+    color = NA,
+    inherit.aes = FALSE,
+  ) +
   # geom_hline(yintercept = 0.05, linetype = "dashed") +
   labs(x = expression(pi), y = "Power", color = "", group = "") +
   scale_y_continuous(
