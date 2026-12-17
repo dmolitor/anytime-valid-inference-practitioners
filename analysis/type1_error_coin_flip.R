@@ -236,7 +236,7 @@ power_plot <- (
       group = method
     )
   ) +
-  geom_smooth(linewidth = 0.5, span = 0.1, se = FALSE, method = "loess", formula = y ~ x) +
+  geom_smooth(linewidth = 0.5, span = 0.2, se = FALSE, method = "loess", formula = y ~ x) +
   geom_smooth(
     data = power_df_plot |> filter(p > 0.5),
     mapping = aes(
@@ -248,7 +248,7 @@ power_plot <- (
     linewidth = 0.5,
     method = "loess",
     formula = y ~ x,
-    span = 0.1,
+    span = 0.2,
     se = FALSE,
     inherit.aes = FALSE
   ) +
