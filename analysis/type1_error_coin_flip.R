@@ -195,8 +195,8 @@ ggsave(
 
 ## Power simulations -----------------------------------------------------------
 
-n_mc_sim <- 1000
-p_grid <- seq(0.38, 0.62, by = 0.005)
+n_mc_sim <- 5000
+p_grid <- seq(0.38, 0.62, by = 0.001)
 
 plan(multisession)
 with_progress({
