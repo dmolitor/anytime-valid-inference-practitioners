@@ -141,15 +141,12 @@ type1_error_plot <- (
     aes(
       x = n,
       y = type1_error,
-      ymin = type1_error_lower,
-      ymax = type1_error_upper,
       color = which,
       fill = which,
       group = which
     )
   ) +
   geom_line() +
-  geom_ribbon(alpha = 0.2, color = NA) +
   geom_hline(yintercept = 0.05, linetype = "dashed") +
   geom_text(
     aes(
@@ -195,7 +192,7 @@ ggsave(
 
 ## Power simulations -----------------------------------------------------------
 
-n_mc_sim <- 5000
+n_mc_sim <- 1000
 p_grid <- seq(0.38, 0.62, by = 0.001)
 
 plan(multisession)
@@ -232,16 +229,15 @@ power_plot <- (
     aes(
       x = p,
       y = power,
-      ymin = power_lower,
-      ymax = power_upper,
+      # ymin = power_lower,
+      # ymax = power_upper,
       color = method,
       fill = method,
       group = method
     )
   ) +
-  geom_line() +
-  geom_ribbon(alpha = 0.2, color = NA) +
-  geom_line(
+  geom_smooth(linewidth = 0.5, span = 0.1, se = FALSE, method = "loess", formula = y ~ x) +
+  geom_smooth(
     data = power_df_plot |> filter(p > 0.5),
     mapping = aes(
       x = p,
@@ -249,24 +245,13 @@ power_plot <- (
       color = method,
       group = method
     ),
+    linewidth = 0.5,
+    method = "loess",
+    formula = y ~ x,
+    span = 0.1,
+    se = FALSE,
     inherit.aes = FALSE
   ) +
-  geom_ribbon(
-    data = power_df_plot |> filter(p > 0.5),
-    mapping = aes(
-      x = p,
-      y = power,
-      ymin = power_lower,
-      ymax = power_upper,
-      color = method,
-      fill = method,
-      group = method
-    ),
-    alpha = 0.2,
-    color = NA,
-    inherit.aes = FALSE,
-  ) +
-  # geom_hline(yintercept = 0.05, linetype = "dashed") +
   labs(x = expression(pi), y = "Power", color = "", group = "") +
   scale_y_continuous(
     labels = label_percent(),
