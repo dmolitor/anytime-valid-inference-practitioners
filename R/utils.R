@@ -15,7 +15,6 @@ av_reanalysis_group <- function(
 ) {
   alternative <- match.arg(alternative)
   cs_alpha <- if (alternative == "two.sided") alpha else 2 * alpha
-  if (cs_alpha >= 1) stop("`alpha` must be less than 0.5 for a one-sided test.")
 
   if (is.null(order_cluster)) {
     clusters <- 1:nrow(data)
@@ -24,8 +23,6 @@ av_reanalysis_group <- function(
     clusters <- unique(data[[order_cluster]])
     horizon <- length(clusters)
   }
-  if (horizon < 1) stop("`data` must contain at least one observation or cluster.")
-  if (eval_n < 1) stop("`eval_n` must be a positive integer.")
 
   if (is.null(burn_in)) burn_in <- if (is.null(order_cluster)) 100 else 50
   first_eval <- min(burn_in, horizon)
@@ -33,21 +30,21 @@ av_reanalysis_group <- function(
 
   # Determine the optimal tuning parameter g _AHEAD_ of analysis
   g_args <- list(
-    n = if (is.null(g_n)) last(eval_seq) else g_n,
+    n = if (is.null(g_n)) max(eval_seq) else g_n,
     number_of_coefficients = ncol(stats::model.matrix(formula, data)),
     alpha = cs_alpha
   )
   # For cluster-robust inference, avlm defines the denominator degrees of
   # freedom as the number of clusters minus one, rather than the number of
   # clusters minus the number of regression coefficients.
-  if (!is.null(cluster)) g_args$nu <- last(eval_seq) - 1
+  if (!is.null(cluster)) g_args$nu <- max(eval_seq) - 1
   g_optimal <- do.call(avlm::optimal_g, g_args)
 
   # Before a regression and its covariance matrix are estimable, the valid
   # confidence set is the whole real line. Retaining these scheduled looks is
   # especially important when eval_n = 1: early prefixes commonly lack factor
   # levels, residual degrees of freedom, clusters, or outcome variation.
-  unavailable_look <- function(index, error) {
+  unavailable_look <- function(index) {
     dplyr::tibble(
       term = treat_column,
       estimate = NA_real_,
@@ -59,9 +56,7 @@ av_reanalysis_group <- function(
       conf.high = Inf,
       n = index,
       stat_sig = FALSE,
-      index = rep(clusters[[index]], length(treat_column)),
-      .available = FALSE,
-      .error = conditionMessage(error)
+      index = rep(clusters[[index]], length(treat_column))
     )
   }
 
@@ -108,42 +103,18 @@ av_reanalysis_group <- function(
                 alternative == "less" ~ conf.high < 0,
                 alternative == "greater" ~ conf.low > 0
               ),
-              "index" = clusters[[index]],
-              ".available" = TRUE,
-              ".error" = NA_character_
+              "index" = clusters[[index]]
             ) |>
             dplyr::filter(term %in% treat_column)
 
-          if (
-            nrow(av_estimate) != length(treat_column) ||
-            !setequal(av_estimate$term, treat_column)
-          ) {
-            stop("One or more requested coefficients are unavailable.")
-          }
-
           av_estimate
         }),
-        error = function(e) unavailable_look(index, e)
+        error = function(e) unavailable_look(index)
       )
     }
   )
 
-  results <- dplyr::bind_rows(results_seq)
-  final_results <- results |>
-    dplyr::filter(n == horizon)
-  if (
-    nrow(final_results) != length(treat_column) ||
-    !all(final_results$.available)
-  ) {
-    final_error <- paste(unique(final_results$.error), collapse = "; ")
-    stop(
-      "The full-sample anytime-valid model could not be estimated: ",
-      final_error
-    )
-  }
-
-  results |>
-    dplyr::select(-.available, -.error)
+  dplyr::bind_rows(results_seq)
 }
 
 # Reanalyze data (potentially for multiple groups) in an anytime-valid manner
@@ -217,9 +188,6 @@ av_reanalyze <- function(
   attr(results, "burn_in") <- burn_in
   return(results)
 }
-
-# Select the last item from a list (or vector)
-last <- function(x) x[[length(x)]]
 
 #' Plot method for class avresults
 #' @param x A dataframe output from the av_reanalyze function.
@@ -329,9 +297,6 @@ plot.avresults <- function(x, ...) {
   
   return(p)
 }
-
-# Shuffle a vector
-shuffle <- function(x) x[sample(1:length(x), length(x), replace = FALSE)]
 
 # Slice the top N rows or cluster groups from a df
 slice_n <- function(data, n, cluster = NULL) {
@@ -481,24 +446,6 @@ analyze_spec <- function(
         TRUE ~ 1 - p.value / 2
       )
     )
-
-  av_collector <- getOption("avdata.av_collector")
-  if (!is.null(av_collector)) {
-    collector_key <- getOption("avdata.av_collector_key")
-    av_collector[[collector_key]] <- dplyr::bind_rows(
-      av_collector[[collector_key]],
-      av |>
-        dplyr::mutate(
-          index = as.character(index),
-          study = .env$study,
-          finding = dplyr::recode(
-            term,
-            !!!stats::setNames(finding_labels, terms)
-          ),
-          .before = 1
-        )
-    )
-  }
 
   av_summary <- av |>
     dplyr::group_by(term) |>

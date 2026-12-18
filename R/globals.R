@@ -1,5 +1,5 @@
 utils::globalVariables(c(
-  ":=", ".available", ".data", ".decision_p_value", ".env", ".error",
+  ":=", ".data", ".decision_p_value", ".env",
   "av_final_decision_p_value", "av_final_e_value", "av_final_estimate",
   "av_final_p_value", "av_min_p_value", "av_rejected", "conf.high",
   "conf.low", "detection_hjust", "e.value", "estimate", "finding",
