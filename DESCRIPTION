@@ -1,9 +1,9 @@
 Package: avdata
-Title: What the Package Does (One Line, Title Case)
-Version: 0.0.0.9000
+Title: Data for Replicating <Insert Paper Title> (Molitor, Lundberg, Gold; 2027)
+Version: 0.0.1
 Authors@R: 
     person("Daniel", "Molitor", , "molitdj97@gmail.com", role = c("aut", "cre"))
-Description: What the package does (one paragraph).
+Description: Contains all data necessary to replicate results for <insert paper title> (Molitor, Lundberg, Gold; 2027).
 License: GPL (>= 3) + file LICENSE
 Encoding: UTF-8
 Roxygen: list(markdown = TRUE)
@@ -19,4 +19,5 @@ Imports:
 Suggests:
     readxl
 LazyData: true
+LazyDataCompression: xz
 Config/roxygen2/version: 8.1.1

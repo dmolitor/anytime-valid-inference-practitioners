@@ -87,10 +87,10 @@ av_reanalysis_group <- function(
             )
           }
 
-          av_info <- getFromNamespace("av_vcov", "avlm")(av_model)
+          av_info <- utils::getFromNamespace("av_vcov", "avlm")(av_model)
           av_t <- av_info$coefficients / sqrt(diag(av_info$vcov))
           av_e_values <- exp(
-            getFromNamespace("log_G_t", "avlm")(
+            utils::getFromNamespace("log_G_t", "avlm")(
               t2 = av_t^2,
               nu = av_info$nu,
               n = av_info$n,
