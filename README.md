@@ -1,4 +1,9 @@
 # anytime-valid-inference-practitioners
+
+<!-- badges: start -->
+[![Launch RStudio Binder](https://mybinder.org/badge_logo.svg)](https://mybinder.org/v2/gh/dmolitor/anytime-valid-inference-practitioners/main?urlpath=rstudio)
+<!-- badges: end -->
+
 Replication package for \<insert paper title here\> (Molitor, Lundberg, Gold; 2027).
 
 ## APSR reanalysis corpus
