@@ -1,5 +1,5 @@
 # anytime-valid-inference-practitioners
-Replication package for \<insert paper title here\>.
+Replication package for \<insert paper title here\> (Molitor, Lundberg, Gold; 2027).
 
 ## APSR reanalysis corpus
 
@@ -9,3 +9,13 @@ anytime-valid manner, and reasoning on experiments that we _do NOT_ re-analyze, 
 - ❌ Papers that do not involve an experiment (the majority of papers)
 - ❓ Papers that involve an experiment, but we do not re-analyze (for reasons described in the paper)
 - ✅ Papers that involve an experiment and we re-analyze
+
+## APSR experiment datasets as an R package
+
+This repository contains the data from each of the 101 APSR studies reanalyzed
+in \<insert paper title here\>. To install the package and access these 101
+datasets, run:
+```r
+# install.packages("remotes")
+remotes::install_github("dmolitor/anytime-valid-inference-practitioners")
+```

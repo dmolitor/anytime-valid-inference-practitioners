@@ -590,7 +590,7 @@ suppressWarnings({
   )
 })
 
-## Summarize gains from e-value corrections --------------------------------------- ##
+## Table 1 ------------------------------------------------------------------------- ##
 
 correction_gain_table <- bind_rows(
   holm_annotation_df |>
@@ -614,3 +614,8 @@ correction_gain_table <- bind_rows(
     names_from = significance_level,
     values_from = pp_gain
   )
+
+write_csv(
+  correction_gain_table,
+  here("tables", "table1.csv")
+)

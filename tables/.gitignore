@@ -1,8 +1,5 @@
 *
 !.gitignore
-!guess.csv
-!campos.csv
-!voelkel.csv
 !apsr/
 apsr/*
 !apsr/ahuja.csv
@@ -106,3 +103,5 @@ apsr/*
 !apsr/mullin.csv
 !apsr/bor.csv
 !apsr/frederiksen.csv
+!figure2.csv
+!table1.csv

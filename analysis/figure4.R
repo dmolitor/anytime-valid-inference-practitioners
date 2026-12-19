@@ -9,22 +9,21 @@ suppressPackageStartupMessages({
 
 set.seed(577541)
 
-# Print the regression output for the three treatment GSIs ----------------------------
-
 bagdanov_regression <- read_csv(
   here("tables", "apsr", "bagdanov.csv"),
   show_col_types = FALSE
 )
 
-cat("Bagdanov (2026) regression results:\n")
-print(
-  bagdanov_regression |>
-    select(finding, fixed_estimate, fixed_std_error, fixed_p_value) |>
-    arrange(desc(fixed_estimate)) |>
-    rename_with(.fn = \(x) gsub("fixed_", "", x))
-)
+# Uncomment the lines below to print out the Bagdanov coefficients and p-values
+# cat("Bagdanov (2026) regression results:\n")
+# print(
+#   bagdanov_regression |>
+#     select(finding, fixed_estimate, fixed_std_error, fixed_p_value) |>
+#     arrange(desc(fixed_estimate)) |>
+#     rename_with(.fn = \(x) gsub("fixed_", "", x))
+# )
 
-# Figure 2 ----------------------------------------------------------------------------
+# Figure 4 ------------------------------------------------------------------------- ##
 
 # Reproduce the three conjoint estimates from Figure 4 and Supplementary Table 3.
 bagdanov_terms <- c(
@@ -100,7 +99,7 @@ bagdanov_plot <- bagdanov_plot +
   theme(strip.text = element_text(lineheight = 0.9))
 
 ggsave(
-  here::here("figures", "bagdanov_example.png"),
+  here::here("figures", "figure4.png"),
   plot = bagdanov_plot,
   width = 7,
   height = 3,
