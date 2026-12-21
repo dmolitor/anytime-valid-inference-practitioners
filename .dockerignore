@@ -1,8 +1,6 @@
 .binder/
 .claude/
 .venv/
-data/*
-!data/.gitignore
 data-raw/
 figures/*
 !figures/.gitignore

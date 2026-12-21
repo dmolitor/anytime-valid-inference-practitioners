@@ -2,8 +2,6 @@ tugboat create \
   -e .binder/ \
   -e .claude/ \
   -e .venv/ \
-  -e 'data/*' \
-  -e '!data/.gitignore' \
   -e 'data-raw/' \
   -e 'figures/*' \
   -e '!figures/.gitignore' \
